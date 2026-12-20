@@ -134,7 +134,7 @@ function drawAnimeBolt(
     const prevKink = hashNoise((i - 1) * 3.7 + tick * 8.1 + streamSeed * 41);
     const kinkSmooth = kink * 0.72 + prevKink * 0.28;
 
-    // Sweeping anime S-curve + crisp angular whip outside the #DFFF00 button perimeter
+    // Sweeping anime S-curve + crisp angular whip outside the button perimeter
     const sWave =
       Math.sin(u * Math.PI * 3.1 + phase) * 3.4 + Math.sin(u * Math.PI * 6.2 - phase * 0.8) * 1.7;
     const mainOffset = Math.max(0.8, 1.4 + env * (4.1 + sWave + kinkSmooth * 2.8));
@@ -155,9 +155,9 @@ function drawAnimeBolt(
     });
   }
 
-  // Sharp cel-shaded #ff0000 electric arcs with tight corona (zero muddy bleed onto #DFFF00)
+  // Sharp cel-shaded #0099ff electric arcs with tight corona (zero muddy bleed onto #F2F0DE)
   ctx.save();
-  ctx.strokeStyle = '#ff0000';
+  ctx.strokeStyle = LIGHTNING_COLOR;
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
 
@@ -167,7 +167,7 @@ function drawAnimeBolt(
 
   // 1. Delicate companion twisting strand
   if (bodyAlpha > 0.08) {
-    ctx.shadowColor = '#ff0000';
+    ctx.shadowColor = LIGHTNING_COLOR;
     ctx.shadowBlur = 2.5;
     ctx.globalAlpha = 0.82 * bodyAlpha;
     for (let i = 1; i < twinPts.length; i++) {
@@ -184,10 +184,10 @@ function drawAnimeBolt(
     }
   }
 
-  // 2. Main medium-thick tapered anime lightning bolt (#ff0000)
+  // 2. Main medium-thick tapered anime lightning bolt (#0099ff)
   if (bodyAlpha > 0.08) {
     ctx.globalAlpha = bodyAlpha;
-    ctx.shadowColor = '#ff0000';
+    ctx.shadowColor = LIGHTNING_COLOR;
     ctx.shadowBlur = 3.2;
     for (let i = 1; i < mainPts.length; i++) {
       const u = i / mainPts.length;
@@ -270,6 +270,7 @@ interface SurgeSpec {
   seed: number;
 }
 
+const LIGHTNING_COLOR = '#0099ff';
 const CYCLE_SECONDS = 3.0;
 const SURGES: SurgeSpec[] = [
   // Burst 1 (0.20s -> 0.72s): quick strike along upper-left into top edge, then calm gap
@@ -281,7 +282,7 @@ const SURGES: SurgeSpec[] = [
 ];
 
 /**
- * High-contrast #DFFF00 button with #000000 label and intermittent #ff0000
+ * High-contrast #F2F0DE button with #000000 label and intermittent #0099ff
  * anime-style lightning bursts crackling around its perimeter.
  */
 export function AnimeLightningButton({ href, children, className }: AnimeLightningButtonProps) {
@@ -426,7 +427,7 @@ export function AnimeLightningButton({ href, children, className }: AnimeLightni
         target="_blank"
         rel="noopener noreferrer"
         className={cn(
-          'relative z-10 inline-flex items-center justify-center rounded-[0.5rem] bg-[#DFFF00] px-3.5 py-1.5 text-[0.76rem] font-extrabold leading-none tracking-[0.01em] text-[#000000] transition-transform duration-200 hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF0000] focus-visible:ring-offset-2 focus-visible:ring-offset-midnight',
+          'relative z-10 inline-flex items-center justify-center rounded-[0.5rem] bg-[#F2F0DE] px-3.5 py-1.5 text-[0.76rem] font-extrabold leading-none tracking-[0.01em] text-[#000000] transition-transform duration-200 hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0099ff] focus-visible:ring-offset-2 focus-visible:ring-offset-midnight',
           className,
         )}
       >

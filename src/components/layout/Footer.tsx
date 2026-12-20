@@ -220,7 +220,7 @@ export function Footer() {
             <p className="flex flex-wrap items-center gap-x-4 gap-y-3 py-1.5 text-pear/70 lg:justify-center">
               <span>Want a website like this ?</span>
               <AnimeLightningButton href="https://bettercallmithesh.vercel.app/">
-                Better call Mithesh
+                bettercallmithesh.vercel.app
               </AnimeLightningButton>
             </p>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
