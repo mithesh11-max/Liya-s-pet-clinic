@@ -99,22 +99,28 @@ export function Pricing() {
                     </div>
                   </div>
 
-                  <div className="mt-5 flex items-end justify-between gap-4">
-                    <div>
-                      <p className="text-[0.68rem] font-extrabold uppercase tracking-[0.16em] text-midnight/45">
+                  <div className="mt-auto flex items-end justify-between gap-3 pt-5 sm:gap-4">
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[0.68rem] font-extrabold uppercase tracking-[0.16em] text-midnight/55">
                         Starting from
                       </p>
-                      <p className="mt-0.5 flex items-baseline gap-1">
-                        <span className="font-display text-[0.95rem] font-bold text-midnight/60">{item.prefix}</span>
-                        <span className={cn('font-display text-[2.15rem] font-extrabold leading-none tracking-[-0.02em]', tone.price)}>
-                          {item.price}
+                      <p
+                        aria-label={`${item.prefix}${item.price}`}
+                        className={cn(
+                          'mt-1.5 inline-flex items-baseline gap-1 whitespace-nowrap font-display text-[1.85rem] font-extrabold leading-none tracking-[-0.02em] tabular-nums min-[375px]:text-[2rem] sm:text-[2.15rem]',
+                          tone.price,
+                        )}
+                      >
+                        <span className="font-sans text-[0.92em] font-extrabold leading-none" aria-hidden="true">
+                          ₹
                         </span>
+                        <span>{item.price}</span>
                       </p>
                     </div>
 
                     <div
                       className={cn(
-                        'relative h-24 w-28 shrink-0 overflow-hidden rounded-[1.4rem] border border-white/70 bg-gradient-to-br sm:h-26 sm:w-32',
+                        'relative h-20 w-24 shrink-0 overflow-hidden rounded-[1.25rem] border border-white/70 bg-gradient-to-br sm:h-24 sm:w-28 sm:rounded-[1.4rem] md:w-32',
                         tone.stage,
                       )}
                     >
