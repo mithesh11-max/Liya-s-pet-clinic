@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useIntro } from '../../context/IntroContext';
 
@@ -44,9 +44,52 @@ export function CinematicIntro() {
   const textWrapRef = useRef<HTMLDivElement | null>(null);
   const primaryWordRef = useRef<HTMLSpanElement | null>(null);
   const subtitleWordRef = useRef<HTMLSpanElement | null>(null);
+  const skipHintRef = useRef<HTMLParagraphElement | null>(null);
+
+  const gsapRef = useRef<typeof import('gsap').gsap | null>(null);
+  const tlRef = useRef<{ kill: () => void } | null>(null);
+  const skippedRef = useRef<boolean>(false);
 
   // Dark inner pages have a light (Asian Pear) top navbar before scrolling.
   const isLightTopNavbar = pathname !== '/' && pathname !== '/book-appointment' && pathname !== '/404';
+
+  const handleSkipIntro = useCallback(() => {
+    if (introDone || skippedRef.current) return;
+    skippedRef.current = true;
+
+    tlRef.current?.kill();
+
+    const gsap = gsapRef.current;
+    const overlay = overlayRef.current;
+    const elements = [
+      brandRef.current,
+      logoWrapRef.current,
+      textWrapRef.current,
+      backdropRef.current,
+      auraRef.current,
+      sheenRef.current,
+      subtitleWordRef.current,
+      skipHintRef.current,
+    ].filter(Boolean);
+
+    if (gsap && elements.length > 0) {
+      gsap.killTweensOf(elements);
+    }
+
+    setRevealSiteContent(true);
+    setNavBrandReady(true);
+
+    if (gsap && overlay) {
+      gsap.to(overlay, {
+        opacity: 0,
+        duration: 0.35,
+        ease: CINEMATIC_EASE,
+        onComplete: () => completeIntro(),
+      });
+    } else {
+      completeIntro();
+    }
+  }, [completeIntro, introDone, setNavBrandReady, setRevealSiteContent]);
 
   // Lock background scrolling strictly during the intro without layout shift.
   useIsomorphicLayoutEffect(() => {
@@ -64,13 +107,25 @@ export function CinematicIntro() {
     };
   }, [introDone]);
 
+  // Keyboard shortcut (Escape / Enter / Space) also skips cleanly
+  useEffect(() => {
+    if (introDone) return undefined;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' || event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        handleSkipIntro();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [handleSkipIntro, introDone]);
+
   useEffect(() => {
     if (introDone) return undefined;
 
     let cancelled = false;
-    let tlCleanup: (() => void) | undefined;
     const safetyTimer = window.setTimeout(() => {
-      if (!cancelled) {
+      if (!cancelled && !skippedRef.current) {
         completeIntro();
       }
     }, 9200);
@@ -78,8 +133,9 @@ export function CinematicIntro() {
     (async () => {
       try {
         const gsapModule = await import('gsap');
-        if (cancelled) return;
+        if (cancelled || skippedRef.current) return;
         const gsap = gsapModule.gsap ?? gsapModule.default;
+        gsapRef.current = gsap;
 
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const overlay = overlayRef.current;
@@ -91,6 +147,7 @@ export function CinematicIntro() {
         const textWrap = textWrapRef.current;
         const primaryWord = primaryWordRef.current;
         const subtitleWord = subtitleWordRef.current;
+        const skipHint = skipHintRef.current;
 
         if (!overlay || !backdrop || !brand || !logoWrap || !textWrap) {
           completeIntro();
@@ -103,7 +160,7 @@ export function CinematicIntro() {
             new Promise((resolve) => window.setTimeout(resolve, 400)),
           ]);
         }
-        if (cancelled) return;
+        if (cancelled || skippedRef.current) return;
 
         // Shortened, gentle fade transition when user prefers reduced motion
         if (reduced) {
@@ -111,13 +168,13 @@ export function CinematicIntro() {
           setNavBrandReady(true);
           const tl = gsap.timeline({
             onComplete: () => {
-              if (!cancelled) completeIntro();
+              if (!cancelled && !skippedRef.current) completeIntro();
             },
           });
+          tlRef.current = tl;
           gsap.set([logoWrap, textWrap], { opacity: 0, y: 0, scale: 1 });
           tl.to([logoWrap, textWrap], { opacity: 1, duration: 0.35, ease: 'power1.out' })
             .to(overlay, { opacity: 0, duration: 0.45, delay: 0.25, ease: 'power1.out' });
-          tlCleanup = () => tl.kill();
           return;
         }
 
@@ -129,12 +186,14 @@ export function CinematicIntro() {
         gsap.set(sheen, { xPercent: -135, opacity: 0 });
         gsap.set(logoWrap, { opacity: 0, scale: 0.78, y: 12, transformOrigin: 'center center' });
         gsap.set(textWrap, { opacity: 0, y: 18 });
+        if (skipHint) gsap.set(skipHint, { opacity: 0, y: 6 });
 
         const tl = gsap.timeline({
           onComplete: () => {
-            if (!cancelled) completeIntro();
+            if (!cancelled && !skippedRef.current) completeIntro();
           },
         });
+        tlRef.current = tl;
 
         // -------------------------------------------------------------
         // PHASE 1 (0.0s -> 2.0s): Smooth Emergence on Asian Pear #F2F0DE
@@ -170,6 +229,19 @@ export function CinematicIntro() {
             },
             0.4,
           );
+
+        if (skipHint) {
+          tl.to(
+            skipHint,
+            {
+              opacity: 0.5,
+              y: 0,
+              duration: 0.8,
+              ease: CINEMATIC_EASE,
+            },
+            0.9,
+          );
+        }
 
         // -------------------------------------------------------------
         // PHASE 2 (2.0s -> 5.0s): Logo Reveal & Subtle Studio Depth
@@ -217,7 +289,20 @@ export function CinematicIntro() {
         // -------------------------------------------------------------
         // PHASE 3 (5.0s -> 7.86s): Unified Travel to Exact Navbar Brand
         // -------------------------------------------------------------
+        if (skipHint) {
+          tl.to(
+            skipHint,
+            {
+              opacity: 0,
+              duration: 0.45,
+              ease: CINEMATIC_EASE,
+            },
+            4.85,
+          );
+        }
+
         tl.add(() => {
+          if (skippedRef.current) return;
           setRevealSiteContent(true);
 
           const navLogo = document.querySelector<HTMLElement>('[data-nav-logo]');
@@ -248,7 +333,6 @@ export function CinematicIntro() {
               ease: CINEMATIC_EASE,
             });
           } else {
-            // Narrow mobile (< 440px): dock into mobile navbar icon + "Liya's"
             const logoRect = logoWrap.getBoundingClientRect();
             const navLogoRect = navLogo.getBoundingClientRect();
             const primaryRect = primaryWord?.getBoundingClientRect();
@@ -330,11 +414,9 @@ export function CinematicIntro() {
           );
         }
 
-        // Seamless two-step handoff at destination (7.80s -> 8.00s):
-        // 1) Turn real navbar brand ON immediately with zero transition while intro brand still overlaps it
-        // 2) Wait ~200ms (several painted frames) while intro overlay cleanly releases without any blink
+        // Seamless two-step handoff at destination
         tl.add(() => {
-          setNavBrandReady(true);
+          if (!skippedRef.current) setNavBrandReady(true);
         }, 7.8)
           .to(
             brand,
@@ -345,8 +427,6 @@ export function CinematicIntro() {
             },
             7.84,
           );
-
-        tlCleanup = () => tl.kill();
       } catch {
         completeIntro();
       }
@@ -355,7 +435,7 @@ export function CinematicIntro() {
     return () => {
       cancelled = true;
       window.clearTimeout(safetyTimer);
-      tlCleanup?.();
+      tlRef.current?.kill();
     };
   }, [completeIntro, introDone, isLightTopNavbar, setNavBrandReady, setRevealSiteContent]);
 
@@ -364,8 +444,11 @@ export function CinematicIntro() {
   return (
     <div
       ref={overlayRef}
-      aria-label="Liya's Animal & Bird Clinic intro"
-      className="cinematic-intro-layer pointer-events-auto fixed inset-0 z-[100] select-none overflow-hidden touch-none"
+      role="button"
+      tabIndex={0}
+      aria-label="Liya's Animal & Bird Clinic intro — click anywhere to skip"
+      onClick={handleSkipIntro}
+      className="cinematic-intro-layer pointer-events-auto fixed inset-0 z-[100] cursor-pointer select-none overflow-hidden touch-none focus:outline-none"
     >
       {/* Asian Pear clean studio canvas */}
       <div ref={backdropRef} className="absolute inset-0 bg-pear">
@@ -424,6 +507,13 @@ export function CinematicIntro() {
             </span>
           </div>
         </div>
+
+        <p
+          ref={skipHintRef}
+          className="pointer-events-none absolute inset-x-0 bottom-7 text-center text-[0.68rem] font-extrabold uppercase tracking-[0.2em] text-midnight/55 sm:bottom-9"
+        >
+          Click anywhere to skip
+        </p>
       </div>
     </div>
   );
