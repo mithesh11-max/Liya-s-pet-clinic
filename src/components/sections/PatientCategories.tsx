@@ -68,17 +68,17 @@ export function PatientCategories() {
           className="max-w-3xl"
         />
 
-        <div className="-mx-5 mt-10 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-6 no-scrollbar sm:-mx-8 sm:scroll-px-8 sm:px-8 md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0 lg:mt-14 lg:grid-cols-3 lg:gap-6">
+        <div className="mt-9 grid grid-cols-1 gap-3.5 sm:mt-10 sm:grid-cols-2 sm:gap-5 lg:mt-14 lg:grid-cols-3 lg:gap-6">
           {patientCategories.map((category, index) => {
             const theme = themeStyles[category.theme];
             return (
-              <div key={category.id} className="min-w-[84vw] max-w-[340px] shrink-0 snap-center sm:min-w-[54%] sm:max-w-none md:min-w-0 md:shrink">
-                <Reveal delay={(index % 3) * 0.07} className="h-full">
-                  <TiltCard as="article" className="h-full rounded-[2.1rem]" innerClassName="h-full" maxTilt={5}>
+              <div key={category.id} className="h-full">
+                <Reveal delay={(index % 3) * 0.06} className="h-full">
+                  <TiltCard as="article" className="h-full rounded-[1.75rem] sm:rounded-[2.1rem]" innerClassName="h-full" maxTilt={5}>
                     <Link
                       to={category.href}
                       className={cn(
-                        'relative flex h-full flex-col overflow-hidden rounded-[2.1rem] border p-4 backdrop-blur-sm transition-shadow duration-500 sm:p-5',
+                        'relative flex h-full flex-row items-stretch gap-3.5 overflow-hidden rounded-[1.75rem] border p-3 backdrop-blur-sm transition-all duration-300 active:scale-[0.99] sm:flex-col sm:gap-0 sm:rounded-[2.1rem] sm:p-5',
                         theme.card,
                       )}
                     >
@@ -88,7 +88,8 @@ export function PatientCategories() {
                         className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/80 to-transparent opacity-70"
                       />
 
-                      <div className="flex items-center justify-between gap-3 px-1 pt-1">
+                      {/* Desktop top bar */}
+                      <div className="hidden items-center justify-between gap-3 px-1 pt-1 sm:flex">
                         <span className="font-display text-sm font-extrabold tracking-[0.16em] opacity-45">
                           {category.number}
                         </span>
@@ -97,29 +98,55 @@ export function PatientCategories() {
                         </span>
                       </div>
 
-                      {/* Character stage */}
-                      <div className={cn('relative mt-3 h-44 overflow-hidden rounded-[1.7rem] border sm:h-48', theme.stage)}>
-                        <span aria-hidden="true" className={cn('absolute left-1/2 top-1/2 h-[76%] w-[64%] -translate-x-1/2 -translate-y-1/2 rounded-[48%_52%_45%_55%/50%_46%_54%_50%] blur-[1px]', theme.blob)} />
-                        <span aria-hidden="true" className="absolute left-[16%] top-[15%] h-9 w-9 rounded-full bg-white/55 blur-[1px]" />
+                      {/* Character photo stage (compact portrait card left on mobile, wide showcase top on tablet/desktop) */}
+                      <div
+                        className={cn(
+                          'relative w-[108px] shrink-0 overflow-hidden rounded-[1.35rem] border min-[375px]:w-[122px] sm:mt-3 sm:h-48 sm:w-full sm:rounded-[1.7rem]',
+                          theme.stage,
+                        )}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={cn(
+                            'absolute left-1/2 top-1/2 h-[74%] w-[74%] -translate-x-1/2 -translate-y-1/2 rounded-[48%_52%_45%_55%/50%_46%_54%_50%] blur-[1px] sm:h-[76%] sm:w-[64%]',
+                            theme.blob,
+                          )}
+                        />
+                        <span
+                          aria-hidden="true"
+                          className="absolute left-[14%] top-[14%] h-7 w-7 rounded-full bg-white/55 blur-[1px] sm:h-9 sm:w-9"
+                        />
+
+                        {/* Mobile index pill inside stage */}
+                        <span
+                          className={cn(
+                            'absolute left-2 top-2 z-30 rounded-full border px-2 py-0.5 font-display text-[0.62rem] font-extrabold tracking-[0.14em] sm:hidden',
+                            theme.chip,
+                          )}
+                        >
+                          {category.number}
+                        </span>
+
                         <FloatDecor
                           type="heart"
                           animation="drift"
                           delay={0.3 + index * 0.1}
-                          className={cn('absolute left-[10%] top-[14%] z-20 w-5 opacity-80', theme.decor)}
+                          className={cn('left-[10%] top-[14%] z-20 hidden w-5 opacity-80 sm:block', theme.decor)}
                         />
                         <FloatDecor
                           type="star"
                           animation="twinkle"
                           delay={0.5}
-                          className={cn('absolute right-[10%] top-[18%] z-20 w-4 opacity-70', theme.decor)}
+                          className={cn('right-[10%] top-[16%] z-20 w-3.5 opacity-75 sm:w-4', theme.decor)}
                         />
                         <FloatDecor
                           type="paw"
                           animation="drift"
                           delay={0.9}
-                          className={cn('absolute bottom-[12%] right-[8%] z-10 w-5 rotate-12 opacity-30', theme.decor)}
+                          className={cn('bottom-[10%] right-[8%] z-10 hidden w-5 rotate-12 opacity-30 sm:block', theme.decor)}
                         />
-                        <div className="absolute inset-x-0 bottom-0 z-10 flex h-[90%] justify-center px-3 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1.5 group-hover:scale-[1.04]">
+
+                        <div className="absolute inset-x-0 bottom-0 z-10 flex h-[86%] items-end justify-center px-2 pt-3 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1.5 group-hover:scale-[1.04] sm:h-[90%] sm:px-3 sm:pt-0">
                           <PetVisual
                             character={category.character}
                             decorative
@@ -128,21 +155,36 @@ export function PatientCategories() {
                         </div>
                       </div>
 
-                      <div className="flex flex-1 flex-col px-1 pb-1 pt-4">
-                        <h3 className="font-display text-[1.4rem] font-bold leading-tight tracking-[-0.01em]">
-                          {category.title}
-                        </h3>
-                        <p className={cn('mt-2 text-[0.9rem] font-semibold leading-relaxed', theme.blurb)}>
-                          {category.blurb}
-                        </p>
+                      {/* Card copy & CTA */}
+                      <div className="flex min-w-0 flex-1 flex-col justify-between py-0.5 sm:px-1 sm:pb-1 sm:pt-4">
+                        <div>
+                          <div className="flex items-start justify-between gap-2">
+                            <h3 className="font-display text-[1.15rem] font-bold leading-tight tracking-[-0.01em] sm:text-[1.4rem]">
+                              {category.title}
+                            </h3>
+                            <span
+                              className={cn(
+                                'flex h-7 w-7 shrink-0 items-center justify-center rounded-full sm:hidden',
+                                theme.arrow,
+                              )}
+                              aria-hidden="true"
+                            >
+                              <Icon name="ArrowRight" size={14} strokeWidth={2.6} />
+                            </span>
+                          </div>
+                          <p className={cn('mt-1.5 line-clamp-2 text-[0.82rem] font-semibold leading-snug sm:mt-2 sm:line-clamp-none sm:text-[0.9rem] sm:leading-relaxed', theme.blurb)}>
+                            {category.blurb}
+                          </p>
+                        </div>
 
-                        <div className="mt-4 flex flex-wrap gap-1.5">
-                          {category.tags.map((tag) => (
+                        <div className="mt-2.5 flex flex-wrap gap-1 sm:mt-4 sm:gap-1.5">
+                          {category.tags.map((tag, tagIdx) => (
                             <span
                               key={tag}
                               className={cn(
-                                'rounded-full border px-2.5 py-1 text-[0.7rem] font-extrabold',
+                                'rounded-full border px-2 py-0.5 text-[0.65rem] font-extrabold sm:px-2.5 sm:py-1 sm:text-[0.7rem]',
                                 theme.chip,
+                                tagIdx >= 2 && 'hidden sm:inline-flex',
                               )}
                             >
                               {tag}
@@ -150,7 +192,7 @@ export function PatientCategories() {
                           ))}
                         </div>
 
-                        <div className={cn('mt-5 flex items-center justify-between gap-3 border-t pt-4', theme.divider)}>
+                        <div className={cn('mt-4 hidden items-center justify-between gap-3 border-t pt-4 sm:mt-5 sm:flex', theme.divider)}>
                           <span className="font-display text-[0.92rem] font-bold">{category.cta}</span>
                           <span
                             className={cn(
@@ -170,11 +212,6 @@ export function PatientCategories() {
             );
           })}
         </div>
-
-        <p className="mt-1 flex items-center justify-center gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-midnight/45 md:hidden">
-          Swipe to meet everyone
-          <Icon name="ArrowRight" size={14} strokeWidth={2.8} />
-        </p>
       </div>
     </section>
   );
