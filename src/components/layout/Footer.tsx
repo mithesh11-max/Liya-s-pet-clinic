@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Logo } from '../ui/Logo';
 import { Icon } from '../ui/Icon';
 import { ClayButton } from '../ui/ClayButton';
+import { AnimeLightningButton } from '../ui/AnimeLightningButton';
 import { FloatDecor } from '../ui/Decor';
 import { ROUTE_PATHS } from '../../data/routes';
 import { site } from '../../data/site';
@@ -216,52 +217,11 @@ export function Footer() {
             <p>
               © {year} {site.name}. All rights reserved.
             </p>
-            <p className="flex flex-wrap items-center gap-x-3.5 gap-y-2.5 py-1 text-pear/70 lg:justify-center">
+            <p className="flex flex-wrap items-center gap-x-4 gap-y-3 py-1.5 text-pear/70 lg:justify-center">
               <span>Want a website like this ?</span>
-              <span className="mithesh-lightning-frame shrink-0">
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 240 64"
-                  preserveAspectRatio="none"
-                  className="mithesh-lightning-svg z-20"
-                >
-                  <path
-                    pathLength={100}
-                    d="M 14,32 L 7,23 L 16,15 L 11,8 L 28,12 L 42,3 L 58,13 L 76,5 L 92,13 L 112,4 L 128,12 L 148,5 L 164,13 L 184,4 L 202,12 L 222,7 L 233,15 L 225,26 L 234,36 L 224,47 L 230,55 L 210,51 L 192,59 L 174,51 L 154,59 L 136,51 L 116,59 L 98,51 L 78,59 L 60,51 L 40,59 L 22,51 L 9,53 L 15,41 Z"
-                    fill="none"
-                    stroke="#FF0000"
-                    strokeWidth={3.2}
-                    strokeLinecap="round"
-                    strokeLinejoin="miter"
-                    strokeDasharray="24 14 14 48"
-                    vectorEffect="non-scaling-stroke"
-                    className="mithesh-arc-a"
-                  />
-                  <path
-                    pathLength={100}
-                    d="M 12,26 L 19,17 L 10,10 L 30,9 L 48,14 L 66,4 L 84,13 L 102,5 L 120,13 L 138,4 L 156,12 L 174,5 L 194,13 L 212,6 L 228,13 L 231,24 L 224,35 L 233,44 L 221,54 L 200,51 L 182,59 L 162,51 L 144,58 L 124,51 L 104,59 L 86,51 L 66,58 L 48,50 L 30,58 L 16,51 L 8,42 Z"
-                    fill="none"
-                    stroke="#FF0000"
-                    strokeWidth={2.8}
-                    strokeLinecap="round"
-                    strokeLinejoin="miter"
-                    strokeDasharray="18 20 16 46"
-                    vectorEffect="non-scaling-stroke"
-                    className="mithesh-arc-b"
-                  />
-                </svg>
-                <span className="mithesh-lightning-track">
-                  <span aria-hidden="true" className="mithesh-lightning-spinner" />
-                  <a
-                    href="https://bettercallmithesh.vercel.app/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="relative z-10 inline-flex items-center justify-center rounded-[0.45rem] bg-[#DFFF00] px-3.5 py-1.5 text-[0.76rem] font-extrabold leading-none tracking-[0.01em] text-[#000000] transition-transform duration-200 hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF0000] focus-visible:ring-offset-2 focus-visible:ring-offset-[#000000]"
-                  >
-                    Better call Mithesh
-                  </a>
-                </span>
-              </span>
+              <AnimeLightningButton href="https://bettercallmithesh.vercel.app/">
+                Better call Mithesh
+              </AnimeLightningButton>
             </p>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
               <a href="/sitemap.xml" className="transition-colors hover:text-dawn-200">
