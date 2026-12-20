@@ -6,7 +6,7 @@ export const gentleSpring: Transition = { type: 'spring', stiffness: 170, dampin
 export const snappySpring: Transition = { type: 'spring', stiffness: 420, damping: 30, mass: 0.6 };
 export const easeSoft: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-export const viewportOnce = { once: true, margin: '-70px' } as const;
+export const viewportOnce = { once: true, amount: 0.04 } as const;
 
 export const fadeUp: Variants = {
   hidden: { opacity: 0, y: 28 },

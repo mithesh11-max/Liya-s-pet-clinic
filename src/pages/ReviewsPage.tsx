@@ -140,7 +140,7 @@ export function ReviewsPage() {
               <div aria-hidden="true" className="absolute inset-0 bg-dot-grid opacity-25" />
               <span aria-hidden="true" className="absolute left-1/2 top-1/2 h-[68%] w-[66%] -translate-x-1/2 -translate-y-1/2 rounded-[48%_52%_45%_55%/50%_46%_54%_50%] bg-white/45" />
 
-              <div className="absolute inset-x-0 bottom-0 flex h-[86%] items-end justify-center gap-1 px-4">
+              <div className="absolute inset-x-0 bottom-0 flex h-[74%] items-end justify-center gap-1 px-4 sm:h-[82%]">
                 <div className="h-[80%] w-auto shrink-0">
                   <PetVisual character="persianKitten" decorative />
                 </div>
@@ -149,16 +149,16 @@ export function ReviewsPage() {
                 </div>
               </div>
 
-              <div className="clay-card-solid absolute left-[6%] top-[8%] z-30 rounded-[1.3rem] px-3.5 py-2.5">
-                <p className="flex items-center gap-1.5 font-display text-[1.1rem] font-extrabold leading-none text-midnight">
+              <div className="clay-card-solid absolute left-3 top-3 z-30 rounded-[1.15rem] px-3 py-2 sm:left-[6%] sm:top-[8%] sm:rounded-[1.3rem] sm:px-3.5 sm:py-2.5">
+                <p className="flex items-center gap-1.5 font-display text-[1rem] font-extrabold leading-none text-midnight sm:text-[1.1rem]">
                   4.7
                   <span className="flex text-logo" aria-hidden="true">
                     {Array.from({ length: 5 }).map((_, i) => (
-                      <Icon key={i} name="Star" size={13} strokeWidth={0} fill="currentColor" />
+                      <Icon key={i} name="Star" size={12} strokeWidth={0} fill="currentColor" />
                     ))}
                   </span>
                 </p>
-                <p className="mt-1 text-[0.66rem] font-extrabold uppercase tracking-[0.12em] text-midnight/50">{site.rating.count} Google reviews</p>
+                <p className="mt-1 text-[0.62rem] font-extrabold uppercase tracking-[0.12em] text-midnight/50 sm:text-[0.66rem]">{site.rating.count} Google reviews</p>
               </div>
             </div>
 

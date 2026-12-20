@@ -92,7 +92,7 @@ function ServiceBentoCard({ service, index }: { service: ServiceCard; index: num
             </span>
             <span
               className={cn(
-                'absolute right-3.5 top-3.5 z-30 rounded-full border px-2.5 py-1 text-[0.64rem] font-extrabold uppercase tracking-[0.13em] backdrop-blur-md',
+                'absolute right-3.5 top-3.5 z-30 max-w-[calc(100%-4.75rem)] truncate rounded-full border px-2.5 py-1 text-[0.64rem] font-extrabold uppercase tracking-[0.13em] backdrop-blur-md',
                 config.theme === 'dark'
                   ? 'border-white/15 bg-midnight/55 text-pear/85'
                   : 'border-white/60 bg-white/75 text-midnight/70',

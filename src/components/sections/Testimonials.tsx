@@ -144,11 +144,11 @@ export function Testimonials() {
           </Reveal>
 
           {/* Testimonial cards */}
-          <div className="-mx-5 mt-9 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-5 no-scrollbar sm:-mx-8 sm:px-8 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 md:pb-0 lg:mt-11">
+          <div className="-mx-5 mt-9 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-5 no-scrollbar sm:-mx-8 sm:scroll-px-8 sm:gap-5 sm:px-8 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 md:pb-0 lg:mt-11">
             {testimonials.map((testimonial, index) => {
               const accent = accentStyles[testimonial.accent];
               return (
-                <div key={testimonial.id} className="min-w-[86%] snap-center sm:min-w-[62%] md:min-w-0">
+                <div key={testimonial.id} className="min-w-[85vw] max-w-[350px] shrink-0 snap-center sm:min-w-[60%] sm:max-w-none md:min-w-0 md:shrink">
                   <Reveal delay={index * 0.09} className="h-full">
                     <article
                       className={cn(

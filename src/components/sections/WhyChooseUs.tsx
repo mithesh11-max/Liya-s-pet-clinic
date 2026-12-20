@@ -102,19 +102,19 @@ export function WhyChooseUs() {
                 ))}
               </div>
 
-              <div className="clay-card-solid absolute -bottom-5 left-1/2 z-40 flex -translate-x-1/2 items-center gap-2.5 rounded-full whitespace-nowrap px-4 py-2.5 shadow-clay-lg">
+              <div className="clay-card-solid absolute -bottom-4 left-1/2 z-40 flex -translate-x-1/2 items-center gap-2 rounded-full whitespace-nowrap px-3.5 py-2 shadow-clay-lg sm:-bottom-5 sm:gap-2.5 sm:px-4 sm:py-2.5">
                 <span className="flex -space-x-1.5" aria-hidden="true">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-midnight text-pear">
-                    <Icon name="Heart" size={11} strokeWidth={2.8} fill="currentColor" />
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-midnight text-pear sm:h-6 sm:w-6">
+                    <Icon name="Heart" size={10} strokeWidth={2.8} fill="currentColor" />
                   </span>
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-dawn-200 text-midnight">
-                    <Icon name="Feather" size={11} strokeWidth={2.6} />
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-dawn-200 text-midnight sm:h-6 sm:w-6">
+                    <Icon name="Feather" size={10} strokeWidth={2.6} />
                   </span>
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-pear-300 text-midnight">
-                    <Icon name="PawPrint" size={11} strokeWidth={2.6} />
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-pear-300 text-midnight sm:h-6 sm:w-6">
+                    <Icon name="PawPrint" size={10} strokeWidth={2.6} />
                   </span>
                 </span>
-                <span className="font-display text-[0.88rem] font-bold text-midnight">Every companion welcome</span>
+                <span className="font-display text-[0.78rem] font-bold text-midnight sm:text-[0.88rem]">Every companion welcome</span>
               </div>
             </div>
           </Reveal>

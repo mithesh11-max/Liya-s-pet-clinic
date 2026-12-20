@@ -20,12 +20,13 @@ interface CampaignChapter {
   bgHex: string;
   fallbackBgClass: string;
   textClass: string;
-  mutedClass: string;
-  shadowClass: string;
-  chipClass: string;
-  linkTo: string;
-  linkLabel: string;
-  animalHeightClass: string;
+    mutedClass: string;
+    shadowClass: string;
+    chipClass: string;
+    mobileScrimClass: string;
+    linkTo: string;
+    linkLabel: string;
+    animalHeightClass: string;
 }
 
 const ALL_CHAPTERS_META = [
@@ -52,9 +53,10 @@ const campaignChapters: CampaignChapter[] = [
     mutedClass: 'text-midnight/75',
     shadowClass: 'bg-midnight/16',
     chipClass: 'border-midnight/18 text-midnight/85 hover:border-midnight hover:bg-midnight hover:text-pear',
+    mobileScrimClass: 'bg-gradient-to-t from-dawn via-dawn/85 to-transparent',
     linkTo: '/services/dog-cat-veterinary-care',
     linkLabel: 'Feline care →',
-    animalHeightClass: 'h-[61svh] sm:h-[62svh] lg:h-[65svh]',
+    animalHeightClass: 'h-[56svh] sm:h-[62svh] lg:h-[65svh]',
   },
   {
     id: 'intro-birds',
@@ -72,9 +74,10 @@ const campaignChapters: CampaignChapter[] = [
     mutedClass: 'text-pear/80',
     shadowClass: 'bg-black/35',
     chipClass: 'border-pear/30 text-pear/90 hover:border-pear hover:bg-pear hover:text-midnight',
+    mobileScrimClass: 'bg-gradient-to-t from-midnight via-midnight/85 to-transparent',
     linkTo: '/services/avian-exotic-pet-care',
     linkLabel: 'Avian medicine →',
-    animalHeightClass: 'h-[64svh] sm:h-[64svh] lg:h-[68svh]',
+    animalHeightClass: 'h-[58svh] sm:h-[64svh] lg:h-[68svh]',
   },
   {
     id: 'intro-exotics',
@@ -92,9 +95,10 @@ const campaignChapters: CampaignChapter[] = [
     mutedClass: 'text-midnight/75',
     shadowClass: 'bg-midnight/16',
     chipClass: 'border-midnight/18 text-midnight/85 hover:border-midnight hover:bg-midnight hover:text-pear',
+    mobileScrimClass: 'bg-gradient-to-t from-pear via-pear/85 to-transparent',
     linkTo: '/services/avian-exotic-pet-care',
     linkLabel: 'Exotic pet care →',
-    animalHeightClass: 'h-[61svh] sm:h-[62svh] lg:h-[65svh]',
+    animalHeightClass: 'h-[56svh] sm:h-[62svh] lg:h-[65svh]',
   },
 ];
 
@@ -376,7 +380,7 @@ export function Hero() {
           };
         });
 
-        // Mobile: crisp lightweight scroll reveals without heavy scrubbing
+        // Mobile: directional scroll-triggered reveals that never leave elements stuck invisible on any scroll direction
         mm.add('(max-width: 767px) and (prefers-reduced-motion: no-preference)', () => {
           const scope = campaignRef.current;
           if (!scope) return undefined;
@@ -385,34 +389,32 @@ export function Hero() {
           scope.querySelectorAll<HTMLElement>('[data-campaign-chapter]').forEach((chapter) => {
             const headline = chapter.querySelector<HTMLElement>('[data-chapter-headline]');
             const animal = chapter.querySelector<HTMLElement>('[data-chapter-animal]');
-            if (headline) {
-              gsap.fromTo(
-                headline,
-                { y: 32, opacity: 0 },
-                {
-                  y: 0,
-                  opacity: 1,
-                  duration: 0.72,
-                  ease: 'power3.out',
-                  scrollTrigger: { trigger: chapter, start: 'top 78%', once: true },
-                },
-              );
-            }
-            if (animal) {
-              gsap.fromTo(
-                animal,
-                { y: 48, scale: 0.92, opacity: 0 },
-                {
-                  y: 0,
-                  scale: 1,
-                  opacity: 1,
-                  duration: 0.9,
-                  ease: 'power3.out',
-                  scrollTrigger: { trigger: chapter, start: 'top 76%', once: true },
-                },
-              );
-            }
+            const revealPair = () => {
+              if (headline) {
+                gsap.to(headline, { y: 0, opacity: 1, duration: 0.65, ease: 'power3.out', overwrite: 'auto' });
+              }
+              if (animal) {
+                gsap.to(animal, { y: 0, scale: 1, opacity: 1, duration: 0.8, ease: 'power3.out', overwrite: 'auto' });
+              }
+            };
+
+            if (headline) gsap.set(headline, { y: 24, opacity: 0 });
+            if (animal) gsap.set(animal, { y: 38, scale: 0.94, opacity: 0 });
+
+            ScrollTrigger.create({
+              trigger: chapter,
+              start: 'top 92%',
+              end: 'bottom 8%',
+              onEnter: revealPair,
+              onEnterBack: revealPair,
+            });
           });
+
+          if (document.fonts?.ready) {
+            document.fonts.ready.then(() => {
+              if (!cancelled) ScrollTrigger.refresh();
+            });
+          }
           return undefined;
         });
 
@@ -481,7 +483,7 @@ export function Hero() {
         onPointerLeave={handlePointerLeave}
         aria-labelledby="hero-heading"
         className={cn(
-          'relative isolate flex h-[100svh] min-h-[620px] w-full flex-col items-center justify-start overflow-hidden px-4 pt-[17svh] sm:px-8 sm:pt-[11svh] lg:pt-[9.5svh]',
+          'relative isolate flex h-[100svh] min-h-[560px] w-full flex-col items-center justify-start overflow-hidden px-4 pt-[18svh] sm:px-8 sm:pt-[11svh] lg:pt-[9.5svh]',
           !scrubBgActive && 'bg-pear',
         )}
       >
@@ -530,7 +532,7 @@ export function Hero() {
                 height={855}
                 alt="Happy Golden Retriever sitting upright at Liya's Animal & Bird Clinic"
                 decoding="async"
-                className="animate-editorial-breathe block h-[65svh] w-auto max-w-[90vw] select-none object-contain object-bottom sm:h-[64svh] lg:h-[69svh]"
+                className="animate-editorial-breathe block h-[68svh] w-auto max-w-[86vw] select-none object-contain object-bottom sm:h-[64svh] lg:h-[69svh]"
                 {...({ fetchpriority: 'high' } as Record<string, string>)}
               />
             </motion.div>
@@ -540,9 +542,9 @@ export function Hero() {
         {/* Phase 3: Corner texts & Single Editorial CTA */}
         <div
           data-hero-meta
-          className="pointer-events-none absolute inset-x-0 bottom-5 z-30 px-5 sm:bottom-8 sm:px-8 lg:px-12"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-30 bg-gradient-to-t from-pear via-pear/90 to-transparent px-4 pb-5 pt-10 sm:px-8 md:bottom-8 md:bg-none md:px-8 md:py-0 lg:px-12"
         >
-          <div className="mx-auto grid max-w-[92rem] grid-cols-2 items-end gap-x-4 gap-y-4 md:grid-cols-[1fr_auto_1fr]">
+          <div className="mx-auto grid max-w-[92rem] grid-cols-2 items-end gap-x-3 gap-y-3 md:grid-cols-[1fr_auto_1fr]">
             {/* Bottom-left corner text */}
             <motion.p
               initial={{ opacity: 0, y: 16 }}
@@ -604,12 +606,12 @@ export function Hero() {
           data-bg={chapter.bgHex}
           aria-labelledby={`${chapter.id}-heading`}
           className={cn(
-            'relative isolate flex h-[100svh] min-h-[620px] w-full flex-col items-center justify-start overflow-hidden px-4 pt-[19svh] sm:px-8 sm:pt-[12svh] lg:pt-[10svh]',
+            'relative isolate flex h-[100svh] min-h-[560px] w-full flex-col items-center justify-start overflow-hidden px-4 pt-[15.5svh] sm:px-8 sm:pt-[12svh] lg:pt-[10svh]',
             !scrubBgActive && chapter.fallbackBgClass,
           )}
         >
           {/* Quiet chapter marker */}
-          <div className="pointer-events-none absolute inset-x-0 top-20 z-30 px-5 sm:top-24 sm:px-8 lg:px-12">
+          <div className="pointer-events-none absolute inset-x-0 top-[4.85rem] z-30 px-4 sm:top-24 sm:px-8 lg:px-12">
             <div className={cn('mx-auto flex max-w-[92rem] items-center justify-between text-[0.7rem] font-extrabold uppercase tracking-[0.22em] sm:text-xs', chapter.mutedClass)}>
               <span>
                 {chapter.indexLabel} &mdash; {chapter.species}
@@ -663,11 +665,14 @@ export function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.25 }}
+            viewport={{ once: false, amount: 0.12 }}
             transition={{ duration: 0.65, ease: EASE_EDITORIAL }}
-            className="pointer-events-none absolute inset-x-0 bottom-6 z-30 px-5 sm:bottom-9 sm:px-8 lg:px-12"
+            className={cn(
+              'pointer-events-none absolute inset-x-0 bottom-0 z-30 px-4 pb-5 pt-10 sm:bottom-9 sm:bg-none sm:px-8 sm:py-0 lg:px-12',
+              chapter.mobileScrimClass,
+            )}
           >
-            <div className="mx-auto flex max-w-[92rem] flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
+            <div className="mx-auto flex max-w-[92rem] flex-col items-start justify-between gap-2.5 pr-14 sm:flex-row sm:items-end sm:gap-3 sm:pr-0">
               <p className={cn('max-w-xs text-[0.84rem] font-semibold leading-snug sm:max-w-sm sm:text-[0.95rem]', chapter.mutedClass)}>
                 {chapter.supporting}
               </p>

@@ -49,7 +49,7 @@ export function AboutPreview() {
                   whileInView={{ opacity: 1, y: 0, x: 0 }}
                   viewport={viewportOnce}
                   transition={{ ...bouncySpring, delay: 0.2 }}
-                  className="pointer-events-none absolute right-[-2%] top-[2%] z-20 h-[36%]"
+                  className="pointer-events-none absolute right-2 top-[2%] z-20 h-[32%] sm:right-[-2%] sm:h-[36%]"
                 >
                   <PetVisual character="cockatiel" decorative />
                 </motion.div>
@@ -60,17 +60,17 @@ export function AboutPreview() {
                   whileInView={{ opacity: 1, y: 0, scale: 1 }}
                   viewport={viewportOnce}
                   transition={{ ...bouncySpring, delay: 0.4 }}
-                  className="absolute bottom-[5%] right-[-2%] z-30 sm:right-[-6%]"
+                  className="absolute bottom-[4%] right-1 z-30 sm:bottom-[5%] sm:right-[-6%]"
                 >
-                  <div className="clay-card-solid flex items-center gap-3 rounded-[1.4rem] px-3.5 py-3 shadow-clay-lg sm:px-4">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[0.95rem] bg-midnight text-pear shadow-[0_4px_0_#051540]">
-                      <Icon name="Stethoscope" size={19} strokeWidth={2.4} />
+                  <div className="clay-card-solid flex items-center gap-2.5 rounded-[1.25rem] px-3 py-2 shadow-clay-lg sm:gap-3 sm:rounded-[1.4rem] sm:px-4 sm:py-3">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[0.85rem] bg-midnight text-pear shadow-[0_4px_0_#051540] sm:h-10 sm:w-10 sm:rounded-[0.95rem]">
+                      <Icon name="Stethoscope" size={18} strokeWidth={2.4} />
                     </span>
                     <div>
-                      <p className="font-display text-[0.98rem] font-extrabold leading-tight text-midnight">
+                      <p className="font-display text-[0.88rem] font-extrabold leading-tight text-midnight sm:text-[0.98rem]">
                         Dr. Abhishek Gupta
                       </p>
-                      <p className="mt-0.5 text-[0.68rem] font-extrabold uppercase tracking-[0.14em] text-midnight/50">
+                      <p className="mt-0.5 text-[0.62rem] font-extrabold uppercase tracking-[0.14em] text-midnight/50 sm:text-[0.68rem]">
                         Lead Veterinarian
                       </p>
                     </div>
@@ -78,7 +78,7 @@ export function AboutPreview() {
                 </motion.div>
 
                 {/* corner chip */}
-                <div className="clay-card absolute left-[0%] top-[8%] z-30 flex items-center gap-2 rounded-full px-3 py-2 text-[0.72rem] font-extrabold text-midnight sm:left-[-4%]">
+                <div className="clay-card absolute left-2 top-[7%] z-30 flex items-center gap-2 rounded-full px-2.5 py-1.5 text-[0.68rem] font-extrabold text-midnight sm:left-[-4%] sm:top-[8%] sm:px-3 sm:py-2 sm:text-[0.72rem]">
                   <span className="flex h-6 w-6 items-center justify-center rounded-full bg-dawn-200 text-midnight" aria-hidden="true">
                     <Icon name="HeartHandshake" size={13} strokeWidth={2.6} />
                   </span>

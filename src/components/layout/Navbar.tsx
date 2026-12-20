@@ -150,8 +150,8 @@ export function Navbar() {
               decorative
               className="h-7 w-7 shrink-0 rounded-[0.45rem] transition-transform duration-300 group-hover:scale-105 sm:h-8 sm:w-8"
             />
-            <span className="font-editorial text-[0.95rem] font-semibold tracking-[-0.01em] sm:text-[1.02rem]">
-              Liya&rsquo;s <span className="font-body text-[0.76rem] font-bold tracking-[0.02em] opacity-75 sm:text-[0.8rem]">Animal &amp; Bird Clinic</span>
+            <span className="truncate whitespace-nowrap font-editorial text-[0.86rem] font-semibold tracking-[-0.01em] sm:text-[1.02rem]">
+              Liya&rsquo;s <span className="font-body text-[0.68rem] font-bold tracking-[0.02em] opacity-75 sm:text-[0.8rem]">Animal &amp; Bird Clinic</span>
             </span>
           </Link>
 
@@ -406,7 +406,7 @@ export function Navbar() {
                 className="mt-5 rounded-[1.6rem] border border-midnight/10 bg-dawn-100/70 p-4"
               >
                 <p className="eyebrow mb-3 text-midnight/65">Clinic services</p>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 gap-2 min-[360px]:grid-cols-2">
                   {serviceMenu.map((child) => (
                     <Link
                       key={child.label}

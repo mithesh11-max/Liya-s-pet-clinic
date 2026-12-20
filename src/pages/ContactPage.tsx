@@ -129,17 +129,17 @@ export function ContactPage() {
                 </div>
               </div>
 
-              <div className="clay-card-solid absolute left-[8%] top-[40%] z-30 flex items-center gap-2 rounded-full px-3.5 py-2">
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-midnight text-pear" aria-hidden="true">
-                  <Icon name="MessageCircle" size={14} strokeWidth={2.5} />
+              <div className="clay-card-solid absolute bottom-3 left-3 z-30 flex items-center gap-1.5 rounded-full px-3 py-1.5 sm:bottom-auto sm:left-[6%] sm:top-[22%] sm:gap-2 sm:px-3.5 sm:py-2">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-midnight text-pear sm:h-7 sm:w-7" aria-hidden="true">
+                  <Icon name="MessageCircle" size={12} strokeWidth={2.5} />
                 </span>
-                <span className="font-display text-[0.78rem] font-bold text-midnight">We usually reply on WhatsApp</span>
+                <span className="font-display text-[0.72rem] font-bold text-midnight sm:text-[0.78rem]">We reply on WhatsApp</span>
               </div>
-              <div className="clay-card-solid absolute right-[6%] top-[16%] z-30 flex items-center gap-2 rounded-full px-3.5 py-2">
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-dawn-200 text-midnight" aria-hidden="true">
-                  <Icon name="Heart" size={13} strokeWidth={2.8} fill="currentColor" />
+              <div className="clay-card-solid absolute right-3 top-3 z-30 flex items-center gap-1.5 rounded-full px-3 py-1.5 sm:right-[6%] sm:top-[12%] sm:gap-2 sm:px-3.5 sm:py-2">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-dawn-200 text-midnight sm:h-7 sm:w-7" aria-hidden="true">
+                  <Icon name="Heart" size={12} strokeWidth={2.8} fill="currentColor" />
                 </span>
-                <span className="font-display text-[0.78rem] font-bold text-midnight">Open all days</span>
+                <span className="font-display text-[0.72rem] font-bold text-midnight sm:text-[0.78rem]">Open all days</span>
               </div>
             </div>
 

@@ -68,11 +68,11 @@ export function PatientCategories() {
           className="max-w-3xl"
         />
 
-        <div className="-mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-6 no-scrollbar sm:-mx-8 sm:px-8 md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0 lg:mt-14 lg:grid-cols-3 lg:gap-6">
+        <div className="-mx-5 mt-10 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-6 no-scrollbar sm:-mx-8 sm:scroll-px-8 sm:px-8 md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0 lg:mt-14 lg:grid-cols-3 lg:gap-6">
           {patientCategories.map((category, index) => {
             const theme = themeStyles[category.theme];
             return (
-              <div key={category.id} className="min-w-[84%] snap-center sm:min-w-[56%] md:min-w-0">
+              <div key={category.id} className="min-w-[84vw] max-w-[340px] shrink-0 snap-center sm:min-w-[54%] sm:max-w-none md:min-w-0 md:shrink">
                 <Reveal delay={(index % 3) * 0.07} className="h-full">
                   <TiltCard as="article" className="h-full rounded-[2.1rem]" innerClassName="h-full" maxTilt={5}>
                     <Link

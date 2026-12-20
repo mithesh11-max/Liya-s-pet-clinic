@@ -75,7 +75,7 @@ export function Step3ServiceDetails({
       </div>
 
       {/* Conditional Service Questionnaire (A–H) */}
-      <div className="space-y-5 rounded-[1.75rem] border border-midnight/10 bg-white/55 p-4 sm:p-5">
+      <div className="space-y-5 rounded-[1.5rem] border border-midnight/10 bg-white/55 p-3.5 sm:rounded-[1.75rem] sm:p-5">
         {/* A. General Consultation */}
         {svc === 'general-consultation' ? (
           <>
@@ -919,7 +919,7 @@ export function Step3ServiceDetails({
       </div>
 
       {/* Appointment Date & Time */}
-      <div className="space-y-4 rounded-[1.75rem] border border-midnight/10 bg-dawn-50/80 p-4 sm:p-5">
+      <div className="space-y-4 rounded-[1.5rem] border border-midnight/10 bg-dawn-50/80 p-3.5 sm:rounded-[1.75rem] sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-[0.72rem] font-extrabold uppercase tracking-[0.16em] text-midnight/60">
             Preferred Date &amp; Session

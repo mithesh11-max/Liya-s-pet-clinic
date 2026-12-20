@@ -128,7 +128,7 @@ export function EmergencyFlow({
       </p>
 
       {/* Fast 20-30s Essential Intake Only */}
-      <div className="space-y-4 rounded-[1.75rem] border border-midnight/12 bg-white/65 p-4 sm:p-5">
+      <div className="space-y-4 rounded-[1.5rem] border border-midnight/12 bg-white/65 p-3.5 sm:rounded-[1.75rem] sm:p-5">
         <div className="flex items-center justify-between">
           <p className="text-[0.72rem] font-extrabold uppercase tracking-[0.16em] text-midnight/60">
             Essential Urgent Note (Takes ~20 seconds)

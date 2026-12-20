@@ -64,7 +64,7 @@ export function FieldWrapper({
 }
 
 export const inputBaseClass =
-  'w-full rounded-2xl border-2 border-midnight/12 bg-white/85 px-4 py-3 text-[0.92rem] font-semibold text-midnight placeholder:text-midnight/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] outline-none transition-all duration-200 focus:border-midnight focus:bg-white focus:ring-4 focus:ring-dawn-200/60';
+  'w-full rounded-2xl border-2 border-midnight/12 bg-white/85 px-3.5 py-3 text-[16px] font-semibold text-midnight placeholder:text-midnight/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] outline-none transition-all duration-200 focus:border-midnight focus:bg-white focus:ring-4 focus:ring-dawn-200/60 sm:px-4 sm:text-[0.92rem]';
 
 interface ChoicePillsProps<T extends string> {
   options: readonly T[];

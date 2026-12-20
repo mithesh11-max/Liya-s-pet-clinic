@@ -164,16 +164,16 @@ export function AppointmentBooking({
         {/* Large rounded two-column container */}
         <div
           ref={panelRef}
-          className="mt-10 overflow-hidden rounded-[2.25rem] border border-midnight/12 bg-pear p-3 shadow-clay-lg sm:rounded-[2.75rem] sm:p-5 lg:mt-12 lg:p-6"
+          className="mt-8 overflow-hidden rounded-[2rem] border border-midnight/12 bg-pear p-2.5 shadow-clay-lg sm:mt-10 sm:rounded-[2.75rem] sm:p-5 lg:mt-12 lg:p-6"
         >
-          <div className="grid gap-6 lg:grid-cols-[0.82fr_1.18fr] lg:items-start lg:gap-7">
-            {/* Left Column: Contextual pet photo, summary, hours & privacy */}
-            <div className="lg:sticky lg:top-24">
+          <div className="grid gap-5 lg:grid-cols-[0.82fr_1.18fr] lg:items-start lg:gap-7">
+            {/* Left Column on desktop (below form on mobile so booking steps appear first) */}
+            <div className="order-2 lg:sticky lg:top-24 lg:order-1">
               <BookingSidebar state={state} />
             </div>
 
             {/* Right Column: Conditional Multi-Step Form */}
-            <div className="rounded-[1.9rem] border border-midnight/10 bg-dawn-50/55 p-4 sm:p-6 lg:p-7">
+            <div className="order-1 rounded-[1.6rem] border border-midnight/10 bg-dawn-50/55 p-3.5 sm:rounded-[1.9rem] sm:p-6 lg:order-2 lg:p-7">
               <StepProgress
                 currentStep={step}
                 isEmergency={isEmergency && step > 1}

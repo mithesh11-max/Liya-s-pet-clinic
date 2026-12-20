@@ -61,7 +61,7 @@ export function Step2OwnerPet({
       </div>
 
       {/* Owner details */}
-      <div className="space-y-4 rounded-[1.75rem] border border-midnight/10 bg-white/55 p-4 sm:p-5">
+      <div className="space-y-4 rounded-[1.5rem] border border-midnight/10 bg-white/55 p-3.5 sm:rounded-[1.75rem] sm:p-5">
         <p className="text-[0.72rem] font-extrabold uppercase tracking-[0.16em] text-midnight/60">
           Owner Details
         </p>
@@ -123,7 +123,7 @@ export function Step2OwnerPet({
       </div>
 
       {/* Pet details */}
-      <div className="space-y-4 rounded-[1.75rem] border border-midnight/10 bg-white/55 p-4 sm:p-5">
+      <div className="space-y-4 rounded-[1.5rem] border border-midnight/10 bg-white/55 p-3.5 sm:rounded-[1.75rem] sm:p-5">
         <p className="text-[0.72rem] font-extrabold uppercase tracking-[0.16em] text-midnight/60">
           Pet Information
         </p>
@@ -160,7 +160,7 @@ export function Step2OwnerPet({
                   aria-checked={selected}
                   onClick={() => handleAnimalSelect(item.id)}
                   className={cn(
-                    'flex min-h-[52px] items-center gap-2.5 rounded-2xl border-2 px-3 py-2.5 text-left transition-all duration-200',
+                    'flex min-h-[48px] items-center gap-2 rounded-2xl border-2 px-2.5 py-2 text-left transition-all duration-200 sm:min-h-[52px] sm:gap-2.5 sm:px-3 sm:py-2.5',
                     selected
                       ? 'border-midnight bg-midnight text-pear shadow-[0_4px_0_#051540]'
                       : 'border-midnight/12 bg-white/85 text-midnight hover:border-midnight/35 hover:bg-white',

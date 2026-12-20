@@ -187,8 +187,8 @@
   }
 
   .heading-xl {
-    @apply font-display font-extrabold leading-[0.95] tracking-[-0.02em];
-    font-size: clamp(2.8rem, 8vw, 5.6rem);
+    @apply font-display font-extrabold leading-[0.96] tracking-[-0.02em];
+    font-size: clamp(2.15rem, 7.6vw, 5.6rem);
   }
 
   .font-editorial {
@@ -198,22 +198,22 @@
   .editorial-display {
     font-family: var(--font-editorial);
     font-weight: 700;
-    line-height: 0.84;
+    line-height: 0.86;
     letter-spacing: -0.04em;
-    font-size: clamp(3.75rem, 14.6vw, 12rem);
+    font-size: clamp(2.65rem, 13.6vw, 12rem);
   }
 
   .editorial-chapter-display {
     font-family: var(--font-editorial);
     font-weight: 700;
-    line-height: 0.88;
-    letter-spacing: -0.038em;
-    font-size: clamp(3.1rem, 12vw, 10.2rem);
+    line-height: 0.9;
+    letter-spacing: -0.036em;
+    font-size: clamp(2.4rem, 12vw, 10.2rem);
   }
 
   .heading-lg {
-    @apply font-display font-extrabold leading-[1.02] tracking-[-0.018em];
-    font-size: clamp(2.1rem, 4.6vw, 3.9rem);
+    @apply font-display font-extrabold leading-[1.03] tracking-[-0.018em];
+    font-size: clamp(1.85rem, 4.6vw, 3.9rem);
   }
 
   .heading-md {
