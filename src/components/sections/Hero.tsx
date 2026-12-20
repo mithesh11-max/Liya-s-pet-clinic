@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } f
 import { Link } from 'react-router-dom';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { site } from '../../data/site';
-import { useIntro } from '../global/IntroContext';
+import { useIntro } from '../../context/IntroContext';
 import { cn, prefersReducedMotion } from '../../lib/utils';
 
 const EASE_EDITORIAL: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -107,13 +107,13 @@ const campaignChapters: CampaignChapter[] = [
 function MaskedHeadlineLine({
   text,
   delayStart,
-  canAnimate,
   className,
+  ready = true,
 }: {
   text: string;
   delayStart: number;
-  canAnimate: boolean;
   className?: string;
+  ready?: boolean;
 }) {
   const chars = Array.from(text);
   return (
@@ -124,15 +124,11 @@ function MaskedHeadlineLine({
             key={`${text}-${idx}`}
             className="inline-block will-change-transform"
             initial={{ y: '115%', opacity: 0, rotate: idx % 2 === 0 ? 3 : -2 }}
-            animate={
-              canAnimate
-                ? { y: '0%', opacity: 1, rotate: 0 }
-                : { y: '115%', opacity: 0, rotate: idx % 2 === 0 ? 3 : -2 }
-            }
+            animate={ready ? { y: '0%', opacity: 1, rotate: 0 } : { y: '115%', opacity: 0, rotate: idx % 2 === 0 ? 3 : -2 }}
             transition={{
               duration: 0.78,
               ease: EASE_ENTRANCE,
-              delay: canAnimate ? delayStart + idx * 0.032 : 0,
+              delay: delayStart + idx * 0.032,
             }}
           >
             {char === ' ' ? '\u00A0' : char}
@@ -144,8 +140,8 @@ function MaskedHeadlineLine({
 }
 
 export function Hero() {
-  const { heroCanAnimate } = useIntro();
   const campaignRef = useRef<HTMLDivElement | null>(null);
+  const { revealSiteContent } = useIntro();
   const [scrubBgActive, setScrubBgActive] = useState(false);
   const [activeChapter, setActiveChapter] = useState(0);
   const [showRail, setShowRail] = useState(true);
@@ -499,8 +495,8 @@ export function Hero() {
         <div data-hero-type className="relative z-10 w-full max-w-[92rem] select-none text-center">
           <motion.div style={{ x: typeX, y: typeY }}>
             <h1 id="hero-heading" className="editorial-display text-midnight">
-              <MaskedHeadlineLine text="little lives" delayStart={0.04} canAnimate={heroCanAnimate} />
-              <MaskedHeadlineLine text="big love" delayStart={0.22} canAnimate={heroCanAnimate} />
+              <MaskedHeadlineLine text="little lives" delayStart={0.05} ready={revealSiteContent} />
+              <MaskedHeadlineLine text="big love" delayStart={0.28} ready={revealSiteContent} />
             </h1>
           </motion.div>
         </div>
@@ -514,8 +510,8 @@ export function Hero() {
           <motion.div
             style={{ x: shadowX, scaleX: shadowScale }}
             initial={{ opacity: 0, scaleX: 0.4 }}
-            animate={heroCanAnimate ? { opacity: 1, scaleX: 1 } : { opacity: 0, scaleX: 0.4 }}
-            transition={{ duration: 0.95, ease: EASE_ENTRANCE, delay: heroCanAnimate ? 0.36 : 0 }}
+            animate={revealSiteContent ? { opacity: 1, scaleX: 1 } : { opacity: 0, scaleX: 0.4 }}
+            transition={{ duration: 1.0, ease: EASE_ENTRANCE, delay: 0.55 }}
             className="h-8 w-[19rem] rounded-full bg-midnight/18 blur-xl sm:h-10 sm:w-[24rem]"
           />
         </div>
@@ -531,8 +527,8 @@ export function Hero() {
           >
             <motion.div
               initial={{ y: '24%', scale: 0.84, opacity: 0, rotate: -2 }}
-              animate={heroCanAnimate ? { y: '0%', scale: 1, opacity: 1, rotate: 0 } : { y: '24%', scale: 0.84, opacity: 0, rotate: -2 }}
-              transition={{ duration: 1.05, ease: EASE_ENTRANCE, delay: heroCanAnimate ? 0.24 : 0 }}
+              animate={revealSiteContent ? { y: '0%', scale: 1, opacity: 1, rotate: 0 } : { y: '24%', scale: 0.84, opacity: 0, rotate: -2 }}
+              transition={{ duration: 1.1, ease: EASE_ENTRANCE, delay: 0.36 }}
             >
               <img
                 src="/images/intro/dog.webp"
@@ -556,8 +552,8 @@ export function Hero() {
             {/* Bottom-left corner text */}
             <motion.p
               initial={{ opacity: 0, y: 16 }}
-              animate={heroCanAnimate ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-              transition={{ duration: 0.72, ease: EASE_EDITORIAL, delay: heroCanAnimate ? 0.65 : 0 }}
+              animate={revealSiteContent ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+              transition={{ duration: 0.72, ease: EASE_EDITORIAL, delay: 0.92 }}
               className="text-left text-[0.72rem] font-semibold leading-[1.35] tracking-[0.005em] text-midnight/85 sm:text-[0.82rem]"
             >
               Compassionate care
@@ -568,8 +564,8 @@ export function Hero() {
             {/* Bottom-right corner text */}
             <motion.p
               initial={{ opacity: 0, y: 16 }}
-              animate={heroCanAnimate ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-              transition={{ duration: 0.72, ease: EASE_EDITORIAL, delay: heroCanAnimate ? 0.75 : 0 }}
+              animate={revealSiteContent ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+              transition={{ duration: 0.72, ease: EASE_EDITORIAL, delay: 1.02 }}
               className="text-right text-[0.72rem] font-semibold leading-[1.35] tracking-[0.005em] text-midnight/85 sm:text-[0.82rem] md:order-3"
             >
               Every feather, fur
@@ -580,8 +576,8 @@ export function Hero() {
             {/* Single Hero CTA */}
             <motion.div
               initial={{ opacity: 0, y: 18, scale: 0.96 }}
-              animate={heroCanAnimate ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 18, scale: 0.96 }}
-              transition={{ duration: 0.75, ease: EASE_EDITORIAL, delay: heroCanAnimate ? 0.85 : 0 }}
+              animate={revealSiteContent ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 18, scale: 0.96 }}
+              transition={{ duration: 0.75, ease: EASE_EDITORIAL, delay: 1.12 }}
               className="pointer-events-auto col-span-2 flex justify-center md:order-2 md:col-span-1"
             >
               <a

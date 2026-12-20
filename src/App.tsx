@@ -3,11 +3,11 @@ import { MotionConfig } from 'framer-motion';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { ScrollManager } from './components/global/ScrollManager';
-import { IntroProvider } from './components/global/IntroContext';
-import { CinematicIntro } from './components/global/CinematicIntro';
 import { AnimalGreeting } from './components/global/AnimalGreeting';
 import { MobileWhatsAppCta } from './components/global/MobileWhatsAppCta';
 import { PawClickEffect } from './components/global/PawClickEffect';
+import { CinematicIntro } from './components/global/CinematicIntro';
+import { IntroProvider } from './context/IntroContext';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { ServicesPage } from './pages/ServicesPage';
@@ -64,11 +64,10 @@ function ConditionalOverlays() {
  */
 export default function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <IntroProvider>
+    <IntroProvider>
+      <MotionConfig reducedMotion="user">
         <ScrollManager />
         <Navbar />
-        <CinematicIntro />
         <div className="relative flex min-h-screen flex-col overflow-x-clip">
           <div className="flex-1">
             <AnimatedRoutes />
@@ -77,7 +76,8 @@ export default function App() {
         </div>
         <ConditionalOverlays />
         <PawClickEffect />
-      </IntroProvider>
-    </MotionConfig>
+        <CinematicIntro />
+      </MotionConfig>
+    </IntroProvider>
   );
 }

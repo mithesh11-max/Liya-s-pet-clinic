@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import { LogoMark } from '../ui/Logo';
 import { Icon } from '../ui/Icon';
 import { ClayButton } from '../ui/ClayButton';
-import { useIntro } from '../global/IntroContext';
+import { useIntro } from '../../context/IntroContext';
 import { site } from '../../data/site';
 import { services } from '../../data/services';
 import { cn } from '../../lib/utils';
@@ -35,6 +35,7 @@ const navLinks: NavLinkItem[] = [
 
 export function Navbar() {
   const location = useLocation();
+  const { introDone, revealSiteContent } = useIntro();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
@@ -43,13 +44,6 @@ export function Navbar() {
   const toggleRef = useRef<HTMLButtonElement | null>(null);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 28, restDelta: 0.001 });
-  const {
-    introActive,
-    navLinksVisible,
-    navBrandVisible,
-    setLogoMarkRef,
-    setBrandLinkRef,
-  } = useIntro();
 
   const { pathname } = location;
   const isHome = pathname === '/';
@@ -136,9 +130,9 @@ export function Navbar() {
 
         <motion.nav
           aria-label="Primary"
-          initial={introActive ? false : { y: -24, opacity: 0 }}
+          initial={false}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.55, ease: easeSoft }}
+          transition={{ duration: 0.45, ease: easeSoft }}
           className={cn(
             'pointer-events-auto relative mx-auto flex w-full max-w-7xl items-center justify-between gap-2 rounded-full px-2.5 py-2 transition-[max-width,background-color,border-color,box-shadow,padding] duration-500 ease-soft sm:gap-3 sm:px-5',
             scrolled
@@ -146,39 +140,43 @@ export function Navbar() {
               : 'border border-transparent bg-transparent',
           )}
         >
-          {/* Discreet brand wordmark */}
+          {/* Discreet brand wordmark — invisible while intro logo travels into place, then snaps on with zero jump */}
           <Link
-            ref={setBrandLinkRef}
             to="/"
-            style={{
-              opacity: navBrandVisible ? 1 : 0,
-              transition: 'opacity 220ms cubic-bezier(0.22, 1, 0.36, 1)',
-            }}
+            data-nav-brand
             className={cn(
               'group flex min-w-0 shrink-0 items-center gap-2 rounded-full py-0.5 pr-1 transition-opacity duration-300 hover:opacity-80 sm:gap-2.5',
               lightTop ? 'text-pear' : 'text-midnight',
+              !introDone && 'pointer-events-none opacity-0 transition-none hover:opacity-0',
             )}
           >
-            <span ref={setLogoMarkRef} className="inline-flex h-7 w-7 shrink-0 sm:h-8 sm:w-8">
+            <span data-nav-logo className="block h-7 w-7 shrink-0 sm:h-8 sm:w-8">
               <LogoMark
                 decorative
-                className="h-7 w-7 shrink-0 rounded-[0.45rem] transition-transform duration-300 group-hover:scale-105 sm:h-8 sm:w-8"
+                className="h-full w-full rounded-[0.45rem] transition-transform duration-300 group-hover:scale-105"
               />
             </span>
-            <span className="truncate whitespace-nowrap font-editorial text-[0.9rem] font-semibold tracking-[-0.01em] sm:text-[1.02rem]">
-              Liya&rsquo;s <span className="hidden font-body text-[0.68rem] font-bold tracking-[0.02em] opacity-75 min-[440px]:inline sm:text-[0.76rem] xl:text-[0.8rem]">Animal &amp; Bird Clinic</span>
+            <span
+              data-nav-wordmark
+              className="truncate whitespace-nowrap font-editorial text-[0.9rem] font-semibold tracking-[-0.01em] sm:text-[1.02rem]"
+            >
+              <span data-nav-primary>Liya&rsquo;s</span>{' '}
+              <span
+                data-nav-subtitle
+                className="hidden font-body text-[0.68rem] font-bold tracking-[0.02em] opacity-75 min-[440px]:inline sm:text-[0.76rem] xl:text-[0.8rem]"
+              >
+                Animal &amp; Bird Clinic
+              </span>
             </span>
           </Link>
 
           {/* Desktop links */}
           <ul
-            className="hidden items-center gap-0.5 lg:flex xl:gap-1"
+            className={cn(
+              'hidden items-center gap-0.5 transition-opacity duration-700 lg:flex xl:gap-1',
+              revealSiteContent ? 'opacity-100' : 'pointer-events-none opacity-0',
+            )}
             role="list"
-            style={{
-              opacity: navLinksVisible ? 1 : 0,
-              transform: navLinksVisible ? 'translate3d(0, 0, 0)' : 'translate3d(0, -6px, 0)',
-              transition: 'opacity 600ms cubic-bezier(0.22, 1, 0.36, 1), transform 600ms cubic-bezier(0.22, 1, 0.36, 1)',
-            }}
           >
             {navLinks.map((item) => {
               const active = isActive(item);
@@ -304,12 +302,10 @@ export function Navbar() {
           </ul>
 
           <div
-            className="flex shrink-0 items-center gap-1.5 sm:gap-2"
-            style={{
-              opacity: navLinksVisible ? 1 : 0,
-              transform: navLinksVisible ? 'translate3d(0, 0, 0)' : 'translate3d(0, -6px, 0)',
-              transition: 'opacity 600ms cubic-bezier(0.22, 1, 0.36, 1), transform 600ms cubic-bezier(0.22, 1, 0.36, 1)',
-            }}
+            className={cn(
+              'flex shrink-0 items-center gap-1.5 transition-opacity duration-700 sm:gap-2',
+              revealSiteContent ? 'opacity-100' : 'pointer-events-none opacity-0',
+            )}
           >
             <Link
               to="/book-appointment?service=emergency"
