@@ -1,0 +1,30 @@
+{
+  "name": "Liya's Animal & Bird Clinic",
+  "short_name": "Liya's Clinic",
+  "description": "Veterinary clinic in Kothanur, Bengaluru for dogs, cats, birds, rabbits, tortoises and exotic companions.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F2F0DE",
+  "theme_color": "#F2F0DE",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

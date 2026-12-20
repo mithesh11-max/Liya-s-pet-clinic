@@ -1,0 +1,26 @@
+/*
+  Cache rules for Netlify / Cloudflare Pages style static hosting.
+  Hashed build assets can be cached forever; HTML should revalidate so
+  content updates go live immediately.
+*/
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/images/*
+  Cache-Control: public, max-age=604800
+
+/favicon.svg
+  Cache-Control: public, max-age=604800
+
+/*.png
+  Cache-Control: public, max-age=604800
+
+/site.webmanifest
+  Cache-Control: public, max-age=86400

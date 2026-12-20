@@ -1,0 +1,8 @@
+# Liya's Animal & Bird Clinic — robots.txt
+# This file is regenerated with the production Sitemap URL during
+# `npm run build` (see scripts/prerender.mjs).
+
+User-agent: *
+Allow: /
+
+Sitemap: https://www.liyasvetclinic.com/sitemap.xml
