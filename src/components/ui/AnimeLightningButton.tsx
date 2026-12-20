@@ -115,6 +115,8 @@ function drawAnimeBolt(
   arcLen: number,
   tick: number,
   streamSeed: number,
+  burstAlpha = 1,
+  breakup = 0,
 ) {
   const steps = 28;
   const phase = tick * 1.85 + streamSeed * 19.3;
@@ -159,46 +161,56 @@ function drawAnimeBolt(
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
 
+  // As a burst ends (breakup > 0), the solid core thins and fragments into detached sparks
+  const coreScale = Math.max(0, 1 - breakup * 0.85);
+  const bodyAlpha = burstAlpha * coreScale;
+
   // 1. Delicate companion twisting strand
-  ctx.shadowColor = '#ff0000';
-  ctx.shadowBlur = 2.5;
-  ctx.globalAlpha = 0.82;
-  for (let i = 1; i < twinPts.length; i++) {
-    const u = i / twinPts.length;
-    if (u < 0.05 || u > 0.96) continue;
-    const prev = twinPts[i - 1];
-    const curr = twinPts[i];
-    ctx.beginPath();
-    ctx.moveTo(prev.x, prev.y);
-    ctx.lineTo(curr.x, curr.y);
-    ctx.lineWidth = 0.65 + Math.sin(Math.PI * u) * 0.85;
-    ctx.stroke();
+  if (bodyAlpha > 0.08) {
+    ctx.shadowColor = '#ff0000';
+    ctx.shadowBlur = 2.5;
+    ctx.globalAlpha = 0.82 * bodyAlpha;
+    for (let i = 1; i < twinPts.length; i++) {
+      const u = i / twinPts.length;
+      if (u < 0.05 || u > 0.96) continue;
+      if (breakup > 0.3 && (i + tick) % 3 === 0) continue;
+      const prev = twinPts[i - 1];
+      const curr = twinPts[i];
+      ctx.beginPath();
+      ctx.moveTo(prev.x, prev.y);
+      ctx.lineTo(curr.x, curr.y);
+      ctx.lineWidth = 0.65 + Math.sin(Math.PI * u) * 0.85;
+      ctx.stroke();
+    }
   }
 
   // 2. Main medium-thick tapered anime lightning bolt (#ff0000)
-  ctx.globalAlpha = 1;
-  ctx.shadowColor = '#ff0000';
-  ctx.shadowBlur = 3.2;
-  for (let i = 1; i < mainPts.length; i++) {
-    const u = i / mainPts.length;
-    const prev = mainPts[i - 1];
-    const curr = mainPts[i];
-    const p0 = i >= 2 ? mainPts[i - 2] : prev;
-    const mx1 = (p0.x + prev.x) * 0.5;
-    const my1 = (p0.y + prev.y) * 0.5;
-    const mx2 = (prev.x + curr.x) * 0.5;
-    const my2 = (prev.y + curr.y) * 0.5;
+  if (bodyAlpha > 0.08) {
+    ctx.globalAlpha = bodyAlpha;
+    ctx.shadowColor = '#ff0000';
+    ctx.shadowBlur = 3.2;
+    for (let i = 1; i < mainPts.length; i++) {
+      const u = i / mainPts.length;
+      if (breakup > 0.4 && (i + tick * 2) % 4 === 0) continue;
+      const prev = mainPts[i - 1];
+      const curr = mainPts[i];
+      const p0 = i >= 2 ? mainPts[i - 2] : prev;
+      const mx1 = (p0.x + prev.x) * 0.5;
+      const my1 = (p0.y + prev.y) * 0.5;
+      const mx2 = (prev.x + curr.x) * 0.5;
+      const my2 = (prev.y + curr.y) * 0.5;
 
-    ctx.beginPath();
-    ctx.moveTo(mx1, my1);
-    ctx.quadraticCurveTo(prev.x, prev.y, mx2, my2);
-    // Medium-bold core (up to ~2.75px) tapering to crisp needle tips (~0.75px)
-    ctx.lineWidth = 0.75 + Math.pow(Math.sin(Math.PI * u), 0.62) * 2.0;
-    ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(mx1, my1);
+      ctx.quadraticCurveTo(prev.x, prev.y, mx2, my2);
+      // Medium-bold core (up to ~2.75px) tapering to crisp needle tips (~0.75px)
+      ctx.lineWidth = (0.75 + Math.pow(Math.sin(Math.PI * u), 0.62) * 2.0) * (0.45 + 0.55 * coreScale);
+      ctx.stroke();
+    }
   }
 
-  // 3. Occasional crisp forked whip splitting off a bend on alternate sakuga frames
-  if (tick % 3 !== 2) {
+  // 3. Occasional crisp forked whip splitting off a bend on active surge frames
+  if (bodyAlpha > 0.25 && tick % 3 !== 2) {
     const forkIdx = 8 + ((tick * 5 + streamSeed * 7) % 10);
     const origin = mainPts[forkIdx];
     if (origin) {
@@ -208,7 +220,7 @@ function drawAnimeBolt(
       const tipX = midX + origin.nx * 3.8 + origin.ny * (4.4 * fDir);
       const tipY = midY + origin.ny * 3.8 - origin.nx * (4.4 * fDir);
 
-      ctx.globalAlpha = 0.92;
+      ctx.globalAlpha = 0.92 * bodyAlpha;
       ctx.shadowBlur = 2.5;
       ctx.lineWidth = 1.65;
       ctx.beginPath();
@@ -224,20 +236,20 @@ function drawAnimeBolt(
     }
   }
 
-  // 4. Crisp trailing energy sparks breaking off the tail
-  const sparkCount = 3;
+  // 4. Crisp trailing energy sparks snapping off the tail (and dispersing during breakup)
+  const sparkCount = breakup > 0.15 ? 4 : 3;
   for (let k = 0; k < sparkCount; k++) {
     const age = ((tick + k * 2 + streamSeed * 5) % 6) / 6;
-    const spPos = headPos - arcLen - 0.015 - k * 0.03 - age * 0.028;
+    const spPos = headPos - arcLen * (0.35 + 0.65 * (1 - breakup)) - 0.015 - k * 0.032 - age * 0.028;
     const anchor = sampleRoundedRect(spPos, bx, by, bw, bh, br);
-    const outDist = 3.0 + age * 6.5 + (k % 2) * 2.0;
+    const outDist = 3.0 + (age + breakup * 0.6) * 6.5 + (k % 2) * 2.0;
     const bend = hashNoise(tick * 5.7 + k * 13 + streamSeed) * 3.2;
     const sx = anchor.x + anchor.nx * outDist + anchor.ny * bend;
     const sy = anchor.y + anchor.ny * outDist - anchor.nx * bend;
     const ex = sx + anchor.nx * (3.6 - age * 1.8) - anchor.ny * bend * 0.65;
     const ey = sy + anchor.ny * (3.6 - age * 1.8) + anchor.nx * bend * 0.65;
 
-    ctx.globalAlpha = Math.max(0.2, 0.95 - age * 0.78);
+    ctx.globalAlpha = burstAlpha * Math.max(0.15, 0.95 - age * 0.78);
     ctx.shadowBlur = 2.5;
     ctx.lineWidth = Math.max(0.95, 1.9 - age * 0.95);
     ctx.beginPath();
@@ -249,9 +261,28 @@ function drawAnimeBolt(
   ctx.restore();
 }
 
+interface SurgeSpec {
+  start: number;
+  duration: number;
+  anchorStart: number;
+  travel: number;
+  maxLen: number;
+  seed: number;
+}
+
+const CYCLE_SECONDS = 3.0;
+const SURGES: SurgeSpec[] = [
+  // Burst 1 (0.20s -> 0.72s): quick strike along upper-left into top edge, then calm gap
+  { start: 0.2, duration: 0.52, anchorStart: 0.06, travel: 0.28, maxLen: 0.26, seed: 1 },
+  // Burst 2 (1.35s -> 1.92s): twin surge hitting bottom-right & trailing across bottom wire
+  { start: 1.35, duration: 0.57, anchorStart: 0.54, travel: 0.31, maxLen: 0.28, seed: 2 },
+  // Counter-spark overlapping tail of Burst 2 (1.50s -> 1.94s)
+  { start: 1.5, duration: 0.44, anchorStart: 0.26, travel: 0.19, maxLen: 0.17, seed: 3 },
+];
+
 /**
- * High-contrast #DFFF00 button with #000000 label and a continuous #ff0000
- * anime-style lightning spark flowing exclusively around its perimeter.
+ * High-contrast #DFFF00 button with #000000 label and intermittent #ff0000
+ * anime-style lightning bursts crackling around its perimeter.
  */
 export function AnimeLightningButton({ href, children, className }: AnimeLightningButtonProps) {
   const wrapRef = useRef<HTMLSpanElement | null>(null);
@@ -295,21 +326,43 @@ export function AnimeLightningButton({ href, children, className }: AnimeLightni
       ctx.clearRect(0, 0, cw, ch);
 
       const elapsed = reduced ? 0.35 : (now - startTime) / 1000;
-      // 16fps stepped sakuga rhythm for the kink seed while perimeter progress glides seamlessly
+      const cycleIndex = Math.floor(elapsed / CYCLE_SECONDS);
+      const t = elapsed % CYCLE_SECONDS;
+      // 16fps stepped sakuga rhythm for organic cel kinks during active bursts
       const tick = reduced ? 3 : Math.floor(elapsed * 16);
 
-      // Primary arc #1 gliding continuously clockwise around the wire
-      const p1 = (elapsed * 0.56) % 1;
-      drawAnimeBolt(ctx, pad, pad, width, height, cornerRadius, p1, 0.3, tick, 1);
+      if (reduced) {
+        drawAnimeBolt(ctx, pad, pad, width, height, cornerRadius, 0.28, 0.25, tick, 1, 1, 0);
+        return;
+      }
 
-      // Secondary arc #2 trailing on the opposite side of the button perimeter
-      const p2 = (elapsed * 0.56 + 0.5) % 1;
-      drawAnimeBolt(ctx, pad, pad, width, height, cornerRadius, p2, 0.27, tick + 2, 2);
+      // Intermittent electric bursts with quiet calm intervals between strikes
+      for (const surge of SURGES) {
+        if (t < surge.start || t > surge.start + surge.duration) continue;
+        const u = (t - surge.start) / surge.duration;
+        const rampIn = Math.min(1, u / 0.14);
+        const fadeOut = u > 0.68 ? Math.max(0, (1 - u) / 0.32) : 1;
+        const breakup = u > 0.62 ? (u - 0.62) / 0.38 : 0;
 
-      // Quick snap spark jumping along every ~0.4s
-      const p3 = (elapsed * 0.88 + 0.22) % 1;
-      if (tick % 5 !== 4) {
-        drawAnimeBolt(ctx, pad, pad, width, height, cornerRadius, p3, 0.16, tick + 4, 3);
+        // Shift strike anchor slightly each cycle so bursts crackle around different spots
+        const cycleOffset = (cycleIndex * 0.37) % 1;
+        const head = surge.anchorStart + cycleOffset + u * surge.travel;
+        const len = surge.maxLen * (0.28 + 0.72 * rampIn) * (1 - breakup * 0.35);
+
+        drawAnimeBolt(
+          ctx,
+          pad,
+          pad,
+          width,
+          height,
+          cornerRadius,
+          head,
+          len,
+          tick + surge.seed * 3,
+          surge.seed + cycleIndex * 5,
+          rampIn * fadeOut,
+          breakup,
+        );
       }
     };
 
