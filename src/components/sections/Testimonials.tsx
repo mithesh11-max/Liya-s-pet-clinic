@@ -1,49 +1,10 @@
 import { motion } from 'framer-motion';
-import { PetVisual } from '../ui/PetPhoto';
 import { FloatDecor } from '../ui/Decor';
 import { Icon } from '../ui/Icon';
 import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
-import { testimonials, type Testimonial } from '../../data/content';
 import { site } from '../../data/site';
 import { bouncySpring, viewportOnce } from '../../lib/motion';
-import { cn } from '../../lib/utils';
-
-const accentStyles: Record<
-  Testimonial['accent'],
-  { card: string; stage: string; blob: string; label: string; quote: string; meta: string; decor: string; divider: string }
-> = {
-  dawn: {
-    card: 'border-white/70 bg-gradient-to-br from-white/95 via-dawn-50/95 to-dawn-100/90 text-midnight shadow-clay-lg',
-    stage: 'border-white/70 bg-gradient-to-br from-dawn-100 via-dawn-200/80 to-pear-50',
-    blob: 'bg-white/55',
-    label: 'border-midnight/10 bg-white/70 text-midnight/70',
-    quote: 'text-midnight/82',
-    meta: 'text-midnight/50',
-    decor: 'text-logo',
-    divider: 'border-midnight/10',
-  },
-  pear: {
-    card: 'border-white/70 bg-gradient-to-br from-white/95 via-pear-50/95 to-pear-100/90 text-midnight shadow-clay-lg',
-    stage: 'border-white/70 bg-gradient-to-br from-pear-100 via-pear-200/80 to-dawn-100',
-    blob: 'bg-white/55',
-    label: 'border-midnight/10 bg-white/70 text-midnight/70',
-    quote: 'text-midnight/82',
-    meta: 'text-midnight/50',
-    decor: 'text-midnight',
-    divider: 'border-midnight/10',
-  },
-  midnight: {
-    card: 'border-white/14 bg-[radial-gradient(125%_125%_at_15%_0%,#20489B_0%,#123172_46%,#0A235F_100%)] text-pear shadow-clay-lg',
-    stage: 'border-white/12 bg-white/[0.075]',
-    blob: 'bg-dawn-300/20',
-    label: 'border-pear/15 bg-white/[0.08] text-pear/80',
-    quote: 'text-pear/88',
-    meta: 'text-pear/50',
-    decor: 'text-dawn-200',
-    divider: 'border-pear/12',
-  },
-};
 
 function OverallStars() {
   return (
@@ -83,7 +44,7 @@ export function Testimonials() {
         </svg>
       </div>
 
-      <div className="relative overflow-hidden bg-midnight pb-24 pt-6 text-pear sm:pb-28 lg:pb-36 lg:pt-8">
+      <div className="relative overflow-hidden bg-midnight pb-20 pt-6 text-pear sm:pb-24 lg:pb-28 lg:pt-8">
         {/* Ambient background */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-dot-grid-light opacity-35" />
         <div aria-hidden="true" className="pointer-events-none absolute -left-24 top-16 h-80 w-80 rounded-full bg-dawn-300/12 blur-3xl" />
@@ -142,77 +103,6 @@ export function Testimonials() {
               </a>
             </div>
           </Reveal>
-
-          {/* Testimonial cards */}
-          <div className="-mx-5 mt-9 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-5 no-scrollbar sm:-mx-8 sm:scroll-px-8 sm:gap-5 sm:px-8 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 md:pb-0 lg:mt-11">
-            {testimonials.map((testimonial, index) => {
-              const accent = accentStyles[testimonial.accent];
-              return (
-                <div key={testimonial.id} className="min-w-[85vw] max-w-[350px] shrink-0 snap-center sm:min-w-[60%] sm:max-w-none md:min-w-0 md:shrink">
-                  <Reveal delay={index * 0.09} className="h-full">
-                    <article
-                      className={cn(
-                        'group relative flex h-full flex-col overflow-hidden rounded-[2.1rem] border p-3.5 backdrop-blur-sm sm:p-4',
-                        accent.card,
-                      )}
-                    >
-                      {/* Character stage */}
-                      <div className={cn('relative h-40 overflow-hidden rounded-[1.65rem] border sm:h-44', accent.stage)}>
-                        <span aria-hidden="true" className={cn('absolute left-1/2 top-1/2 h-[82%] w-[68%] -translate-x-1/2 -translate-y-1/2 rounded-[48%_52%_45%_55%/50%_46%_54%_50%]', accent.blob)} />
-                        <span aria-hidden="true" className="absolute left-[12%] top-[14%] h-9 w-9 rounded-full bg-white/25 blur-[1px]" />
-                        <FloatDecor type="heart" animation="drift" delay={0.2 + index * 0.2} className={cn('absolute left-[10%] top-[16%] z-20 w-5', accent.decor)} />
-                        <FloatDecor type="star" animation="twinkle" delay={0.4} className={cn('absolute right-[12%] top-[18%] z-20 w-4 opacity-70', accent.decor)} />
-                        <FloatDecor type="feather" animation="drift" delay={0.8} className={cn('absolute bottom-[14%] left-[16%] z-10 w-5 -rotate-12 opacity-50', accent.decor)} />
-                        <div className="absolute inset-x-0 bottom-0 z-10 flex h-[90%] justify-center px-3 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1.5 group-hover:scale-[1.05]">
-                          <PetVisual
-                            character={testimonial.character}
-                            decorative
-                            dark={testimonial.accent === 'midnight'}
-                          />
-                        </div>
-                        <span
-                          className={cn(
-                            'absolute left-3.5 top-3.5 z-30 rounded-full border px-2.5 py-1 text-[0.66rem] font-extrabold uppercase tracking-[0.13em] backdrop-blur-sm',
-                            accent.label,
-                          )}
-                        >
-                          {testimonial.label}
-                        </span>
-                      </div>
-
-                      {/* Quote */}
-                      <div className="flex flex-1 flex-col px-1.5 pb-1 pt-4 sm:px-2">
-                        <Icon
-                          name="Quote"
-                          size={26}
-                          strokeWidth={0}
-                          fill="currentColor"
-                          className="opacity-15"
-                          aria-hidden="true"
-                        />
-                        <blockquote className={cn('-mt-1.5 text-[0.97rem] font-semibold leading-relaxed', accent.quote)}>
-                          <p>&ldquo;{testimonial.quote}&rdquo;</p>
-                        </blockquote>
-                        <div className={cn('mt-auto flex items-center gap-2 border-t pt-4 text-[0.74rem] font-extrabold uppercase tracking-[0.12em]', accent.divider, accent.meta)}>
-                          <span className="inline-flex items-center gap-1.5">
-                            <Icon name="PawPrint" size={13} strokeWidth={2.6} />
-                            {testimonial.label}
-                          </span>
-                          <span aria-hidden="true" className="h-1 w-1 rounded-full bg-current opacity-60" />
-                          <span>Pet parent review</span>
-                        </div>
-                      </div>
-                    </article>
-                  </Reveal>
-                </div>
-              );
-            })}
-          </div>
-
-          <p className="mt-2 flex items-center justify-center gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-pear/45 md:hidden">
-            Swipe for more stories
-            <Icon name="ArrowRight" size={14} strokeWidth={2.8} />
-          </p>
         </div>
 
         {/* Organic bottom edge into the next pear section */}

@@ -7,56 +7,11 @@ import { ClayButton } from '../components/ui/ClayButton';
 import { FloatDecor } from '../components/ui/Decor';
 import { Icon } from '../components/ui/Icon';
 import { Reveal } from '../components/ui/Reveal';
-import { SectionHeading } from '../components/ui/SectionHeading';
 import { PetVisual } from '../components/ui/PetPhoto';
-import { testimonials, type Testimonial } from '../data/content';
 import { OG_IMAGE, PAGE_META } from '../data/routes';
 import { webPageSchema } from '../data/schema';
 import { site } from '../data/site';
 import { bouncySpring, viewportOnce } from '../lib/motion';
-import { cn, cssVars } from '../lib/utils';
-
-const accentStyles: Record<
-  Testimonial['accent'],
-  { card: string; stage: string; blob: string; label: string; quote: string; meta: string; decor: string; divider: string }
-> = {
-  dawn: {
-    card: 'border-white/75 bg-gradient-to-br from-white/95 via-dawn-50/95 to-dawn-100/90 text-midnight shadow-clay-lg',
-    stage: 'border-white/70 bg-gradient-to-br from-dawn-100 via-dawn-200/80 to-pear-50',
-    blob: 'bg-white/55',
-    label: 'border-midnight/10 bg-white/70 text-midnight/70',
-    quote: 'text-midnight/82',
-    meta: 'text-midnight/50',
-    decor: 'text-logo',
-    divider: 'border-midnight/10',
-  },
-  pear: {
-    card: 'border-white/75 bg-gradient-to-br from-white/95 via-pear-50/95 to-pear-100/90 text-midnight shadow-clay-lg',
-    stage: 'border-white/70 bg-gradient-to-br from-pear-100 via-pear-200/80 to-dawn-100',
-    blob: 'bg-white/55',
-    label: 'border-midnight/10 bg-white/70 text-midnight/70',
-    quote: 'text-midnight/82',
-    meta: 'text-midnight/50',
-    decor: 'text-midnight',
-    divider: 'border-midnight/10',
-  },
-  midnight: {
-    card: 'border-white/12 bg-[radial-gradient(125%_125%_at_15%_0%,#1B4190_0%,#0C2A66_46%,#081F5C_100%)] text-pear shadow-clay-lg',
-    stage: 'border-white/10 bg-white/[0.065]',
-    blob: 'bg-dawn-300/25',
-    label: 'border-pear/15 bg-white/[0.07] text-pear/80',
-    quote: 'text-pear/88',
-    meta: 'text-pear/50',
-    decor: 'text-dawn-200',
-    divider: 'border-pear/12',
-  },
-};
-
-const characterSettings: Record<string, { flap?: boolean; wag?: boolean; className?: string }> = {
-  africanGrey: { flap: true },
-  cockatiel: { flap: true },
-  tortoise: { wag: true, className: 'peek-loop' },
-};
 
 function AnimatedRating() {
   return (
@@ -205,82 +160,19 @@ export function ReviewsPage() {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="section-pad relative overflow-hidden pt-10 sm:pt-12 lg:pt-14">
-        <div aria-hidden="true" className="pointer-events-none absolute -left-24 top-24 -z-10 h-80 w-80 rounded-full bg-dawn-100/80 blur-3xl" />
-        <div aria-hidden="true" className="pointer-events-none absolute -right-24 bottom-10 -z-10 h-80 w-80 rounded-full bg-pear-200/80 blur-3xl" />
-
+      {/* Note on Google reviews */}
+      <section className="relative overflow-hidden py-8 sm:py-10">
         <div className="container-page">
-          <SectionHeading
-            align="center"
-            eyebrow="In their words"
-            title="Three stories we hold close."
-            description="Shared with permission from pet parents on our Google listing. We leave out names to keep things private."
-            className="max-w-3xl"
-          />
-
-          <div className="mt-10 grid gap-5 md:grid-cols-3 lg:mt-12 lg:gap-6">
-            {testimonials.map((testimonial, index) => {
-              const accent = accentStyles[testimonial.accent];
-              const settings = characterSettings[testimonial.character] ?? {};
-              return (
-                <Reveal key={testimonial.id} delay={index * 0.09} className="h-full">
-                  <article
-                    className={cn(
-                      'group relative flex h-full flex-col overflow-hidden rounded-[2.2rem] border p-3.5 backdrop-blur-sm sm:p-4',
-                      accent.card,
-                    )}
-                  >
-                    <div className={cn('relative h-44 overflow-hidden rounded-[1.7rem] border sm:h-48', accent.stage)}>
-                      <span aria-hidden="true" className={cn('absolute left-1/2 top-1/2 h-[82%] w-[68%] -translate-x-1/2 -translate-y-1/2 rounded-[48%_52%_45%_55%/50%_46%_54%_50%]', accent.blob)} />
-                      <span aria-hidden="true" className="absolute left-[12%] top-[14%] h-9 w-9 rounded-full bg-white/25 blur-[1px]" />
-                      <FloatDecor type="heart" animation="drift" delay={0.2 + index * 0.2} className={cn('absolute left-[10%] top-[16%] z-20 w-5', accent.decor)} />
-                      <FloatDecor type="star" animation="twinkle" delay={0.4} className={cn('absolute right-[12%] top-[18%] z-20 w-4 opacity-70', accent.decor)} />
-                      <FloatDecor type="feather" animation="drift" delay={0.8} className={cn('absolute bottom-[14%] left-[16%] z-10 w-5 -rotate-12 opacity-50', accent.decor)} />
-                      <div className="absolute inset-x-0 bottom-0 z-10 flex h-[92%] justify-center px-3 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1.5 group-hover:scale-[1.05]">
-                        <PetVisual
-                          character={testimonial.character}
-                          decorative
-                          dark={testimonial.accent === 'midnight'}
-                        />
-                      </div>
-                      <span className={cn('absolute left-3.5 top-3.5 z-30 rounded-full border px-2.5 py-1 text-[0.66rem] font-extrabold uppercase tracking-[0.13em] backdrop-blur-sm', accent.label)}>
-                        {testimonial.label}
-                      </span>
-                    </div>
-
-                    <div className="flex flex-1 flex-col px-1.5 pb-1 pt-4 sm:px-2">
-                      <Icon name="Quote" size={28} strokeWidth={0} fill="currentColor" className="opacity-15" aria-hidden="true" />
-                      <blockquote className={cn('-mt-1.5 text-[0.97rem] font-semibold leading-relaxed', accent.quote)}>
-                        <p>&ldquo;{testimonial.quote}&rdquo;</p>
-                      </blockquote>
-                      <div className={cn('mt-auto flex items-center gap-2 border-t pt-4 text-[0.72rem] font-extrabold uppercase tracking-[0.12em]', accent.divider, accent.meta)}>
-                        <span className="inline-flex items-center gap-1.5">
-                          <Icon name="PawPrint" size={13} strokeWidth={2.6} />
-                          {testimonial.label}
-                        </span>
-                        <span aria-hidden="true" className="h-1 w-1 rounded-full bg-current opacity-60" />
-                        <span>Google review highlight</span>
-                      </div>
-                    </div>
-                  </article>
-                </Reveal>
-              );
-            })}
-          </div>
-
-          <Reveal delay={0.12} className="mt-8">
+          <Reveal y={20}>
             <div className="clay-card mx-auto flex max-w-3xl flex-col items-start gap-4 rounded-[1.9rem] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
               <div className="flex items-start gap-3.5">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[1rem] bg-dawn-200 text-midnight shadow-[0_4px_0_#8FB8F2]" aria-hidden="true">
                   <Icon name="Info" size={20} strokeWidth={2.4} />
                 </span>
                 <div>
-                  <p className="font-display text-[1.05rem] font-bold leading-tight text-midnight">A note on these reviews</p>
+                  <p className="font-display text-[1.05rem] font-bold leading-tight text-midnight">Verified Google reviews</p>
                   <p className="mt-1.5 text-[0.88rem] font-semibold leading-relaxed text-midnight/62">
-                    Ratings and review counts come from the clinic&rsquo;s Google Maps listing. The three quotes above are
-                    highlights from that listing, shown without reviewer names. Visit Google to read every review at the
-                    source.
+                    Ratings and review counts come directly from the clinic&rsquo;s Google Maps listing. Visit Google to read every review from pet parents at the source.
                   </p>
                 </div>
               </div>

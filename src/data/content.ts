@@ -181,45 +181,6 @@ export const whyFeatures: FeatureItem[] = [
   },
 ];
 
-export interface Testimonial {
-  id: string;
-  label: string;
-  quote: string;
-  character: CharacterKey;
-  characterLabel: string;
-  accent: 'dawn' | 'pear' | 'midnight';
-}
-
-export const testimonials: Testimonial[] = [
-  {
-    id: 'parrot-recovery',
-    label: 'Parrot recovery',
-    quote:
-      'My parrot was too sick so I went to Liya’s clinic. Within 10 days my parrot recovered. The doctor is polite and the treatment went smoothly.',
-    character: 'africanGrey',
-    characterLabel: 'African grey parrot clay illustration',
-    accent: 'dawn',
-  },
-  {
-    id: 'avian-treatment',
-    label: 'Avian treatment',
-    quote:
-      'Very satisfied with the treatment provided for my birds, especially for my cockatiel’s egg-binding issues and conure’s general health checkup including X-rays.',
-    character: 'cockatiel',
-    characterLabel: 'Cockatiel clay illustration',
-    accent: 'pear',
-  },
-  {
-    id: 'reptile-recovery',
-    label: 'Reptile recovery',
-    quote:
-      'Today her shell has healed and she is back to normal—thanks to the care she received at Liya’s Bird and Animal Clinic.',
-    character: 'tortoise',
-    characterLabel: 'Tortoise clay illustration',
-    accent: 'dawn',
-  },
-];
-
 export interface PricingItem {
   id: string;
   title: string;
