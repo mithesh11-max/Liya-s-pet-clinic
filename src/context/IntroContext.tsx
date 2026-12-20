@@ -13,36 +13,44 @@ const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffec
 interface IntroContextValue {
   /** True while the cinematic intro overlay is actively covering / transitioning. */
   introActive: boolean;
-  /** True once the intro has handed off to the real navbar brand cleanly. */
+  /** True once the intro has completely unmounted after handoff. */
   introDone: boolean;
-  /** True when underlying hero / page entrance animations may begin revealing (at ~5.0s or immediately if skipped). */
+  /** True once the real navbar brand is visible at opacity 1 (before intro unmounts for zero-blink handoff). */
+  navBrandReady: boolean;
+  /** True when underlying hero / page entrance animations may begin revealing (~5.0s). */
   revealSiteContent: boolean;
   setRevealSiteContent: (ready: boolean) => void;
+  setNavBrandReady: (ready: boolean) => void;
   completeIntro: () => void;
 }
 
 const IntroContext = createContext<IntroContextValue>({
   introActive: false,
   introDone: true,
+  navBrandReady: true,
   revealSiteContent: true,
   setRevealSiteContent: () => {},
+  setNavBrandReady: () => {},
   completeIntro: () => {},
 });
 
 export function IntroProvider({ children }: { children: ReactNode }) {
   const [introDone, setIntroDone] = useState<boolean>(false);
+  const [navBrandReady, setNavBrandReady] = useState<boolean>(false);
   const [revealSiteContent, setRevealSiteContent] = useState<boolean>(false);
 
   // Skip the 8s intro synchronously if deep-linking directly to Emergency Care triage.
   useIsomorphicLayoutEffect(() => {
     if (window.location.search.includes('service=emergency')) {
       setRevealSiteContent(true);
+      setNavBrandReady(true);
       setIntroDone(true);
     }
   }, []);
 
   const completeIntro = useCallback(() => {
     setRevealSiteContent(true);
+    setNavBrandReady(true);
     setIntroDone(true);
   }, []);
 
@@ -51,8 +59,10 @@ export function IntroProvider({ children }: { children: ReactNode }) {
       value={{
         introActive: !introDone,
         introDone,
+        navBrandReady,
         revealSiteContent,
         setRevealSiteContent,
+        setNavBrandReady,
         completeIntro,
       }}
     >

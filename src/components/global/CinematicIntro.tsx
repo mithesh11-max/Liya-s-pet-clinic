@@ -33,7 +33,7 @@ const CINEMATIC_EASE = createCubicBezierEase(0.22, 1, 0.36, 1);
 
 export function CinematicIntro() {
   const { pathname } = useLocation();
-  const { introDone, setRevealSiteContent, completeIntro } = useIntro();
+  const { introDone, setRevealSiteContent, setNavBrandReady, completeIntro } = useIntro();
 
   const overlayRef = useRef<HTMLDivElement | null>(null);
   const backdropRef = useRef<HTMLDivElement | null>(null);
@@ -71,7 +71,6 @@ export function CinematicIntro() {
     let tlCleanup: (() => void) | undefined;
     const safetyTimer = window.setTimeout(() => {
       if (!cancelled) {
-        setRevealSiteContent(true);
         completeIntro();
       }
     }, 9200);
@@ -109,6 +108,7 @@ export function CinematicIntro() {
         // Shortened, gentle fade transition when user prefers reduced motion
         if (reduced) {
           setRevealSiteContent(true);
+          setNavBrandReady(true);
           const tl = gsap.timeline({
             onComplete: () => {
               if (!cancelled) completeIntro();
@@ -215,7 +215,7 @@ export function CinematicIntro() {
           );
 
         // -------------------------------------------------------------
-        // PHASE 3 (5.0s -> 8.0s): Unified Travel to Exact Navbar Brand
+        // PHASE 3 (5.0s -> 7.86s): Unified Travel to Exact Navbar Brand
         // -------------------------------------------------------------
         tl.add(() => {
           setRevealSiteContent(true);
@@ -225,7 +225,6 @@ export function CinematicIntro() {
           if (!navLogo) return;
 
           if (!compactMobile) {
-            // Compute exact local center of logoWrap inside brand so scaling down anchors on the navbar LogoMark
             const brandRect = brand.getBoundingClientRect();
             const startLogoRect = logoWrap.getBoundingClientRect();
             const targetLogoRect = navLogo.getBoundingClientRect();
@@ -245,11 +244,11 @@ export function CinematicIntro() {
               x: targetCenterX - startCenterX,
               y: targetCenterY - startCenterY,
               scale: endScale,
-              duration: 2.9,
+              duration: 2.75,
               ease: CINEMATIC_EASE,
             });
           } else {
-            // Narrow mobile (< 440px): navbar displays LogoMark + "Liya's" beside Emergency Care
+            // Narrow mobile (< 440px): dock into mobile navbar icon + "Liya's"
             const logoRect = logoWrap.getBoundingClientRect();
             const navLogoRect = navLogo.getBoundingClientRect();
             const primaryRect = primaryWord?.getBoundingClientRect();
@@ -261,7 +260,7 @@ export function CinematicIntro() {
               x: navLogoRect.left + navLogoRect.width / 2 - (logoRect.left + logoRect.width / 2),
               y: navLogoRect.top + navLogoRect.height / 2 - (logoRect.top + logoRect.height / 2),
               scale: logoScale,
-              duration: 2.9,
+              duration: 2.75,
               ease: CINEMATIC_EASE,
             });
 
@@ -270,26 +269,23 @@ export function CinematicIntro() {
                 opacity: 0,
                 width: 0,
                 marginLeft: 0,
-                duration: 0.85,
+                duration: 0.8,
                 ease: CINEMATIC_EASE,
               });
             }
 
             if (primaryWord && primaryRect && navPrimaryRect && navPrimaryRect.width > 0) {
               const textScale = navPrimaryRect.height / primaryRect.height;
-              gsap.set(textWrap, { transformOrigin: 'left center' });
+              gsap.set(textWrap, { transformOrigin: 'top left' });
               gsap.to(textWrap, {
                 x: navPrimaryRect.left - primaryRect.left,
-                y:
-                  navPrimaryRect.top +
-                  navPrimaryRect.height / 2 -
-                  (primaryRect.top + primaryRect.height / 2),
+                y: navPrimaryRect.top - primaryRect.top,
                 scale: textScale,
-                duration: 2.9,
+                duration: 2.75,
                 ease: CINEMATIC_EASE,
               });
             } else {
-              gsap.to(textWrap, { opacity: 0, duration: 1.0, ease: CINEMATIC_EASE });
+              gsap.to(textWrap, { opacity: 0, duration: 0.9, ease: CINEMATIC_EASE });
             }
           }
         }, 5.0)
@@ -297,7 +293,7 @@ export function CinematicIntro() {
             logoWrap,
             {
               boxShadow: '0 0 0 0 rgba(8,31,92,0)',
-              duration: 1.6,
+              duration: 1.0,
               ease: CINEMATIC_EASE,
             },
             5.0,
@@ -316,7 +312,7 @@ export function CinematicIntro() {
             backdrop,
             {
               opacity: 0,
-              duration: 2.35,
+              duration: 2.3,
               ease: CINEMATIC_EASE,
             },
             5.15,
@@ -327,19 +323,31 @@ export function CinematicIntro() {
             textWrap,
             {
               color: '#F2F0DE',
-              duration: 1.85,
+              duration: 1.8,
               ease: CINEMATIC_EASE,
             },
             5.55,
           );
         }
 
-        // Reach exact 8.00s finish cleanly
-        tl.to({}, { duration: 0.1 }, 7.9);
+        // Seamless two-step handoff at destination (7.80s -> 8.00s):
+        // 1) Turn real navbar brand ON immediately with zero transition while intro brand still overlaps it
+        // 2) Wait ~200ms (several painted frames) while intro overlay cleanly releases without any blink
+        tl.add(() => {
+          setNavBrandReady(true);
+        }, 7.8)
+          .to(
+            brand,
+            {
+              opacity: 0,
+              duration: 0.16,
+              ease: 'none',
+            },
+            7.84,
+          );
 
         tlCleanup = () => tl.kill();
       } catch {
-        setRevealSiteContent(true);
         completeIntro();
       }
     })();
@@ -349,7 +357,7 @@ export function CinematicIntro() {
       window.clearTimeout(safetyTimer);
       tlCleanup?.();
     };
-  }, [completeIntro, introDone, isLightTopNavbar, setRevealSiteContent]);
+  }, [completeIntro, introDone, isLightTopNavbar, setNavBrandReady, setRevealSiteContent]);
 
   if (introDone) return null;
 
@@ -367,7 +375,7 @@ export function CinematicIntro() {
         />
       </div>
 
-      {/* Unified brand lockup at exact 2x Navbar dimensions so scaling down lands sub-pixel aligned */}
+      {/* Unified brand lockup matching exact Navbar line-heights, gaps, and 2x/2.5x proportions */}
       <div className="relative flex h-full w-full items-center justify-center px-4">
         <div
           ref={auraRef}
@@ -379,7 +387,7 @@ export function CinematicIntro() {
           ref={brandRef}
           className="relative flex flex-col items-center justify-center gap-3 text-center will-change-transform min-[440px]:flex-row min-[440px]:gap-4 min-[440px]:text-left sm:gap-[25px]"
         >
-          {/* Official clinic logo asset (2x mobile / 2.5x tablet+ navbar dimensions for ultra-sharp downscale) */}
+          {/* Official clinic logo asset */}
           <div
             ref={logoWrapRef}
             className="relative h-16 w-16 shrink-0 overflow-hidden rounded-[0.95rem] shadow-[0_18px_40px_-14px_rgba(8,31,92,0.28)] min-[440px]:h-14 min-[440px]:w-14 min-[440px]:rounded-[0.9rem] sm:h-20 sm:w-20 sm:rounded-[1.125rem]"
@@ -400,15 +408,17 @@ export function CinematicIntro() {
             />
           </div>
 
-          {/* Exact navbar typography scaled 2x / 2.5x cleanly for vector-sharp travel */}
+          {/* Exact navbar typography scaled 2x / 2.5x cleanly with identical leading-[1.2] */}
           <div
             ref={textWrapRef}
-            className="flex flex-col items-center font-editorial text-[1.9rem] font-semibold leading-none tracking-[-0.01em] text-midnight min-[440px]:flex-row min-[440px]:items-baseline min-[440px]:whitespace-nowrap min-[440px]:text-[1.8rem] sm:text-[2.55rem]"
+            className="flex flex-col items-center font-editorial text-[1.9rem] font-semibold leading-[1.2] tracking-[-0.01em] text-midnight min-[440px]:flex-row min-[440px]:items-baseline min-[440px]:whitespace-nowrap min-[440px]:text-[1.8rem] sm:text-[2.55rem]"
           >
-            <span ref={primaryWordRef}>Liya&rsquo;s</span>
+            <span ref={primaryWordRef} className="inline-block leading-[1.2]">
+              Liya&rsquo;s
+            </span>
             <span
               ref={subtitleWordRef}
-              className="mt-1.5 inline-block overflow-hidden whitespace-nowrap font-body text-[0.95rem] font-bold leading-none tracking-[0.02em] opacity-75 min-[440px]:ml-[0.23em] min-[440px]:mt-0 min-[440px]:text-[1.36rem] sm:text-[1.9rem] xl:text-[2rem]"
+              className="mt-1.5 inline-block overflow-hidden whitespace-nowrap font-body text-[0.95rem] font-bold leading-[1.2] tracking-[0.02em] opacity-75 min-[440px]:ml-[0.23em] min-[440px]:mt-0 min-[440px]:text-[1.36rem] sm:text-[1.9rem] xl:text-[2rem]"
             >
               Animal &amp; Bird Clinic
             </span>

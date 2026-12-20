@@ -35,7 +35,7 @@ const navLinks: NavLinkItem[] = [
 
 export function Navbar() {
   const location = useLocation();
-  const { introDone, revealSiteContent } = useIntro();
+  const { introDone, navBrandReady, revealSiteContent } = useIntro();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
@@ -140,14 +140,18 @@ export function Navbar() {
               : 'border border-transparent bg-transparent',
           )}
         >
-          {/* Discreet brand wordmark — invisible while intro logo travels into place, then snaps on with zero jump */}
+          {/* Discreet brand wordmark — sits invisible until intro logo lands pixel-exact, snaps on without opacity transition, zero blink */}
           <Link
             to="/"
             data-nav-brand
             className={cn(
-              'group flex min-w-0 shrink-0 items-center gap-2 rounded-full py-0.5 pr-1 transition-opacity duration-300 hover:opacity-80 sm:gap-2.5',
+              'group flex min-w-0 shrink-0 items-center gap-2 rounded-full py-0.5 pr-1 sm:gap-2.5',
               lightTop ? 'text-pear' : 'text-midnight',
-              !introDone && 'pointer-events-none opacity-0 transition-none hover:opacity-0',
+              introDone
+                ? 'transition-opacity duration-300 hover:opacity-80'
+                : navBrandReady
+                  ? 'opacity-100 transition-none'
+                  : 'pointer-events-none opacity-0 transition-none',
             )}
           >
             <span data-nav-logo className="block h-7 w-7 shrink-0 sm:h-8 sm:w-8">
@@ -158,12 +162,12 @@ export function Navbar() {
             </span>
             <span
               data-nav-wordmark
-              className="truncate whitespace-nowrap font-editorial text-[0.9rem] font-semibold tracking-[-0.01em] sm:text-[1.02rem]"
+              className="truncate whitespace-nowrap font-editorial text-[0.9rem] font-semibold leading-[1.2] tracking-[-0.01em] sm:text-[1.02rem]"
             >
-              <span data-nav-primary>Liya&rsquo;s</span>{' '}
+              <span data-nav-primary className="inline-block leading-[1.2]">Liya&rsquo;s</span>{' '}
               <span
                 data-nav-subtitle
-                className="hidden font-body text-[0.68rem] font-bold tracking-[0.02em] opacity-75 min-[440px]:inline sm:text-[0.76rem] xl:text-[0.8rem]"
+                className="hidden font-body text-[0.68rem] font-bold leading-[1.2] tracking-[0.02em] opacity-75 min-[440px]:inline sm:text-[0.76rem] xl:text-[0.8rem]"
               >
                 Animal &amp; Bird Clinic
               </span>
