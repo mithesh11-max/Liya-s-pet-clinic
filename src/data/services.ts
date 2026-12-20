@@ -170,7 +170,7 @@ export const servicePages: Record<string, ServicePageContent> = {
     description:
       'From a cockatiel’s quiet egg-binding worry to a tortoise’s shell check, our clinic offers gentle, species-aware care for the companions that need a little extra understanding.',
     intro: [
-      "Liya's Animal & Bird Clinic is a bird and exotic pet clinic in Kothanur, Bengaluru, just off Hennur–Bagalur Main Road near Decathlon. Dr. Abhishek Gupta and the team care for parrots, cockatiels, conures, macaws, budgies, rabbits, tortoises, turtles and small reptiles alongside routine dog and cat patients.",
+      "Liya's Animal & Bird Clinic is a bird and exotic pet clinic in Kothanur, Bengaluru, just off Hennur–Bagalur Main Road at Gubbi Cross. Dr. Abhishek Gupta and the team care for parrots, cockatiels, conures, macaws, budgies, rabbits, tortoises, turtles and small reptiles alongside routine dog and cat patients.",
       'Birds and exotic pets often hide illness until they are quite unwell. A calm, thorough examination and an understanding of their environment, diet and daily habits can make a real difference. We take the time to listen, handle gently and explain the plan in plain language.',
     ],
     highlights: [
@@ -345,7 +345,7 @@ export const servicePages: Record<string, ServicePageContent> = {
     description:
       'From wiggly puppy checkups to gentle senior care, we are here for the everyday health needs of your dog or cat — with clear advice and a calm clinic experience.',
     intro: [
-      "Liya's Animal & Bird Clinic provides veterinary care for dogs and cats in Kothanur, Bengaluru, near Hennur Road and Decathlon. Whether you have a new puppy, a curious kitten or an older companion who needs a little more support, we aim to make each visit calm and clear.",
+      "Liya's Animal & Bird Clinic provides veterinary care for dogs and cats in Kothanur, Bengaluru, at Gubbi Cross along Hennur–Bagalur Main Road. Whether you have a new puppy, a curious kitten or an older companion who needs a little more support, we aim to make each visit calm and clear.",
       'We look at the whole picture: what you have noticed at home, your pet’s history, their environment and their comfort during the examination. When tests or treatments are needed, we explain why and what to expect.',
     ],
     highlights: [

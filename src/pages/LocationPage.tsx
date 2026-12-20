@@ -29,7 +29,7 @@ const arrivalTips = [
   {
     icon: 'Navigation' as const,
     title: 'Coming by cab or auto',
-    text: 'Ask for DR Bendre Layout, Gubbi Cross, Kothanur — our landmark is Decathlon on Hennur Road.',
+    text: 'Ask for DR Bendre Layout, Gubbi Cross in Kothanur — just off Hennur–Bagalur Main Road.',
   },
   {
     icon: 'MapPin' as const,
@@ -69,7 +69,7 @@ export function LocationPage() {
           </>
         }
         highlight="Your neighbourhood vet in DR Bendre Layout, Kothanur"
-        description="Liya's Animal & Bird Clinic is easy to reach from Hennur, Gubbi Cross, Kalyan Nagar, HBR Layout and across North Bengaluru — look for Decathlon on Hennur Road."
+        description="Liya's Animal & Bird Clinic is easy to reach from Hennur, Gubbi Cross, Kalyan Nagar, HBR Layout and across North Bengaluru — located right off Hennur–Bagalur Main Road."
         actions={
           <>
             <ClayButton href={site.maps.directions} variant="dawn" size="lg" icon="Navigation" arrow>

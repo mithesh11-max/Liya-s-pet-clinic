@@ -42,8 +42,8 @@ export function ContactSection() {
         <SectionHeading
           align="center"
           eyebrow="Visit or say hello"
-          title="Find us near Decathlon, Hennur Road."
-          description="Liya's Animal & Bird Clinic is tucked into DR Bendre Layout, Kothanur — an easy stop for pet parents across Hennur, Gubbi Cross and North Bengaluru."
+          title="Right in the heart of Kothanur."
+          description="Visit Liya's Animal & Bird Clinic at DR Bendre Layout, Gubbi Cross — convenient to reach from Hennur–Bagalur Main Road and across North Bengaluru."
           className="max-w-3xl"
         />
 

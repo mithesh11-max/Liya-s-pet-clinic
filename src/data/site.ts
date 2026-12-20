@@ -42,7 +42,7 @@ export const site = {
     region: 'Karnataka',
     postalCode: '560077',
     country: 'IN',
-    landmark: 'Near Decathlon, Hennur Road',
+    landmark: 'Hennur–Bagalur Main Road · Gubbi Cross',
     lines: [
       '#56/47, 1st Main Road',
       'Hennur–Bagalur Main Road',

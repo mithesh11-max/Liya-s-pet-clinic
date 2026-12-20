@@ -57,7 +57,7 @@ export function Faq() {
                   Questions pet parents ask us most.
                 </>
               }
-              description="Everything from finding us near Decathlon to booking ahead for a bird checkup — quick, honest answers before you visit."
+              description="Everything from finding us at Gubbi Cross to booking ahead for a bird checkup — quick, honest answers before you visit."
               titleClassName="!text-[clamp(2rem,4.2vw,3.15rem)]"
             />
 

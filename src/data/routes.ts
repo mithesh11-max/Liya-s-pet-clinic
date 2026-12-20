@@ -93,7 +93,7 @@ export const PAGE_META: Record<PageKey, PageMeta> = {
     path: '/location/kothanur-bengaluru',
     title: "Veterinary Clinic in Kothanur, Bengaluru | Liya's Animal & Bird Clinic",
     description:
-      "Find Liya's Animal & Bird Clinic near Hennur Road and Decathlon in Kothanur, Bengaluru. Address, hours, directions and WhatsApp appointment link.",
+      "Find Liya's Animal & Bird Clinic at Gubbi Cross on Hennur–Bagalur Main Road in Kothanur, Bengaluru. Address, hours, directions and appointment booking.",
   },
   contact: {
     key: 'contact',

@@ -93,7 +93,7 @@ export function AboutPage() {
         meta={
           <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
             <Icon name="MapPin" size={14} strokeWidth={2.5} className="text-dawn-200" />
-            Near Decathlon, Hennur Road · Open all days
+            Gubbi Cross, Kothanur · Open all days
           </span>
         }
         visual={
@@ -348,7 +348,7 @@ export function AboutPage() {
             Come say hello to your <span className="text-dawn-200">neighbourhood vet.</span>
           </>
         }
-        text="We're in DR Bendre Layout, Kothanur — near Decathlon on Hennur Road. Message us on WhatsApp with a few details about your pet and we'll help you plan the visit."
+        text="We're at DR Bendre Layout, Gubbi Cross in Kothanur — just off Hennur–Bagalur Main Road. Book an appointment online or reach out with a few details about your pet."
         message="Hello Liya's Animal & Bird Clinic! I'd like to book an appointment. My name is ___, my pet is a ___ (species), age ___. What I've noticed: ___. Preferred day/time: ___."
       />
     </>

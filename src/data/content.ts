@@ -268,7 +268,7 @@ export const homeFaqs: RichFAQ[] = [
   {
     question: 'Where is Liya’s Animal & Bird Clinic located?',
     answer:
-      'The clinic is at #56/47, 1st Main Road, Hennur–Bagalur Main Road, Gubbi Cross, DR Bendre Layout, Kothanur, Bengaluru, Karnataka 560077 — near Decathlon on Hennur Road. You can open directions or view the location page for help finding us.',
+      'The clinic is at #56/47, 1st Main Road, Hennur–Bagalur Main Road, Gubbi Cross, DR Bendre Layout, Kothanur, Bengaluru, Karnataka 560077. You can open directions or view the location page for help finding us.',
     link: { label: 'View clinic location', href: '/location/kothanur-bengaluru' },
   },
   {
@@ -397,7 +397,7 @@ export const popularSearchGroups: SearchGroup[] = [
       { label: 'Pet Clinic Near Hennur Road', href: '/location/kothanur-bengaluru' },
       { label: 'Vet Near DR Bendre Layout', href: '/location/kothanur-bengaluru' },
       { label: 'Pet Clinic Near Gubbi Cross', href: '/location/kothanur-bengaluru' },
-      { label: 'Pet Clinic Near Decathlon Hennur', href: '/location/kothanur-bengaluru' },
+      { label: 'Pet Clinic on Hennur–Bagalur Road', href: '/location/kothanur-bengaluru' },
       { label: 'Veterinary Doctor in Kothanur', href: '/about-us' },
       { label: 'Pet Clinic in North Bengaluru', href: '/location/kothanur-bengaluru' },
       { label: 'Bird Clinic in Kothanur', href: '/services/avian-exotic-pet-care' },

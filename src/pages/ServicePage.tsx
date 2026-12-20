@@ -131,7 +131,7 @@ export function ServicePage({ slug }: ServicePageProps) {
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-midnight text-pear" aria-hidden="true">
                 <Icon name="PawPrint" size={12} strokeWidth={2.6} />
               </span>
-              <span className="font-display text-[0.8rem] font-bold text-midnight">Kothanur · Near Decathlon, Hennur Road</span>
+              <span className="font-display text-[0.8rem] font-bold text-midnight">Kothanur · Hennur–Bagalur Main Road</span>
             </div>
             <FloatDecor type="heart" animation="drift" delay={0.2} className="absolute right-[1%] top-[2%] z-30 w-7 text-[#E08E86]" />
             <FloatDecor type="star" animation="twinkle" delay={0.4} className="absolute left-[0%] top-[18%] z-30 w-6 text-dawn-200" />
