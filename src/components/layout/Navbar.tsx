@@ -54,11 +54,11 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Close menus whenever the route changes.
+  // Close menus whenever the route or query changes.
   useEffect(() => {
     setMobileOpen(false);
     setServicesOpen(false);
-  }, [pathname, location.hash]);
+  }, [pathname, location.hash, location.search]);
 
   // Body scroll lock while the mobile menu is open.
   useEffect(() => {
@@ -118,7 +118,7 @@ export function Navbar() {
         style={{ scaleX: progress }}
       />
 
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-4 pt-3 sm:px-7 sm:pt-4">
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-7 sm:pt-4">
         <a
           href="#main-content"
           className="pointer-events-auto sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[80] focus:rounded-full focus:bg-midnight focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-pear"
@@ -132,7 +132,7 @@ export function Navbar() {
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.55, ease: easeSoft }}
           className={cn(
-            'pointer-events-auto relative mx-auto flex w-full max-w-7xl items-center justify-between gap-4 rounded-full px-3 py-2 transition-[max-width,background-color,border-color,box-shadow,padding] duration-500 ease-soft sm:px-5',
+            'pointer-events-auto relative mx-auto flex w-full max-w-7xl items-center justify-between gap-2 rounded-full px-2.5 py-2 transition-[max-width,background-color,border-color,box-shadow,padding] duration-500 ease-soft sm:gap-3 sm:px-5',
             scrolled
               ? 'max-w-6xl border border-midnight/10 bg-pear/92 shadow-[0_12px_36px_-18px_rgba(8,31,92,0.22)] backdrop-blur-md'
               : 'border border-transparent bg-transparent',
@@ -142,7 +142,7 @@ export function Navbar() {
           <Link
             to="/"
             className={cn(
-              'group flex shrink-0 items-center gap-2.5 rounded-full py-0.5 pr-1 transition-opacity duration-300 hover:opacity-80',
+              'group flex min-w-0 shrink-0 items-center gap-2 rounded-full py-0.5 pr-1 transition-opacity duration-300 hover:opacity-80 sm:gap-2.5',
               lightTop ? 'text-pear' : 'text-midnight',
             )}
           >
@@ -150,13 +150,13 @@ export function Navbar() {
               decorative
               className="h-7 w-7 shrink-0 rounded-[0.45rem] transition-transform duration-300 group-hover:scale-105 sm:h-8 sm:w-8"
             />
-            <span className="truncate whitespace-nowrap font-editorial text-[0.86rem] font-semibold tracking-[-0.01em] sm:text-[1.02rem]">
-              Liya&rsquo;s <span className="font-body text-[0.68rem] font-bold tracking-[0.02em] opacity-75 sm:text-[0.8rem]">Animal &amp; Bird Clinic</span>
+            <span className="truncate whitespace-nowrap font-editorial text-[0.9rem] font-semibold tracking-[-0.01em] sm:text-[1.02rem]">
+              Liya&rsquo;s <span className="hidden font-body text-[0.68rem] font-bold tracking-[0.02em] opacity-75 min-[440px]:inline sm:text-[0.76rem] xl:text-[0.8rem]">Animal &amp; Bird Clinic</span>
             </span>
           </Link>
 
           {/* Desktop links */}
-          <ul className="hidden items-center gap-1 lg:flex" role="list">
+          <ul className="hidden items-center gap-0.5 lg:flex xl:gap-1" role="list">
             {navLinks.map((item) => {
               const active = isActive(item);
               if (item.children) {
@@ -180,7 +180,7 @@ export function Navbar() {
                       onClick={() => setServicesOpen((open) => !open)}
                       onFocus={openServices}
                       className={cn(
-                        'link-underline inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[0.82rem] font-bold tracking-[0.01em] transition-colors',
+                        'link-underline inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-1.5 text-[0.76rem] font-bold tracking-[0.01em] transition-colors xl:px-3 xl:text-[0.82rem]',
                         lightTop
                           ? 'text-pear/80 hover:text-pear'
                           : 'text-midnight/75 hover:text-midnight',
@@ -265,7 +265,7 @@ export function Navbar() {
                     to={item.to}
                     aria-current={pathname === item.to ? 'page' : undefined}
                     className={cn(
-                      'link-underline inline-flex items-center rounded-full px-3 py-1.5 text-[0.82rem] font-bold tracking-[0.01em] transition-colors',
+                      'link-underline inline-flex items-center whitespace-nowrap rounded-full px-2 py-1.5 text-[0.76rem] font-bold tracking-[0.01em] transition-colors xl:px-3 xl:text-[0.82rem]',
                       lightTop
                         ? 'text-pear/80 hover:text-pear'
                         : 'text-midnight/75 hover:text-midnight',
@@ -280,11 +280,25 @@ export function Navbar() {
             })}
           </ul>
 
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <Link
+              to="/book-appointment?service=emergency"
+              aria-label="Emergency Care"
+              className={cn(
+                'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[0.7rem] font-extrabold tracking-[0.01em] transition-all duration-300 min-[375px]:text-[0.73rem] sm:px-3.5 sm:py-2 xl:px-4 xl:text-[0.78rem]',
+                lightTop
+                  ? 'bg-dawn-200 text-midnight shadow-[0_3px_0_#8FB8F2] hover:bg-pear'
+                  : 'border border-midnight/20 bg-dawn-200 text-midnight shadow-[0_3px_0_#8FB8F2] hover:border-midnight hover:bg-midnight hover:text-pear',
+              )}
+            >
+              <Icon name="AlertTriangle" size={13} strokeWidth={2.6} className="shrink-0" />
+              <span>Emergency Care</span>
+            </Link>
+
             <Link
               to="/book-appointment"
               className={cn(
-                'hidden items-center gap-2 rounded-full px-4 py-2 text-[0.78rem] font-extrabold tracking-[0.01em] transition-all duration-300 sm:inline-flex',
+                'hidden items-center gap-2 whitespace-nowrap rounded-full px-3 py-2 text-[0.75rem] font-extrabold tracking-[0.01em] transition-all duration-300 md:inline-flex xl:px-4 xl:text-[0.78rem]',
                 lightTop
                   ? 'border border-pear/30 bg-pear/10 text-pear hover:bg-pear hover:text-midnight'
                   : scrolled
@@ -303,13 +317,13 @@ export function Navbar() {
               aria-controls="mobile-menu"
               onClick={() => setMobileOpen(true)}
               className={cn(
-                'inline-flex h-10 w-10 items-center justify-center rounded-full transition-colors duration-200 lg:hidden',
+                'inline-flex h-9 w-9 items-center justify-center rounded-full transition-colors duration-200 sm:h-10 sm:w-10 lg:hidden',
                 lightTop
                   ? 'border border-pear/25 bg-pear/10 text-pear'
                   : 'border border-midnight/15 bg-pear/70 text-midnight backdrop-blur-sm',
               )}
             >
-              <Icon name="Menu" size={20} strokeWidth={2.4} />
+              <Icon name="Menu" size={19} strokeWidth={2.4} />
             </button>
           </div>
         </motion.nav>
@@ -427,6 +441,9 @@ export function Navbar() {
                 transition={{ delay: 0.34, ...softSpring }}
                 className="mt-4 grid gap-2.5"
               >
+                <ClayButton to="/book-appointment?service=emergency" onClick={() => setMobileOpen(false)} variant="dawn" icon="AlertTriangle" fullWidth>
+                  Emergency Care
+                </ClayButton>
                 <ClayButton to="/book-appointment" onClick={() => setMobileOpen(false)} icon="CalendarCheck" fullWidth>
                   Book an Appointment
                 </ClayButton>
