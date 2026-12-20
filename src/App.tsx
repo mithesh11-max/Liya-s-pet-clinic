@@ -3,6 +3,8 @@ import { MotionConfig } from 'framer-motion';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { ScrollManager } from './components/global/ScrollManager';
+import { IntroProvider } from './components/global/IntroContext';
+import { CinematicIntro } from './components/global/CinematicIntro';
 import { AnimalGreeting } from './components/global/AnimalGreeting';
 import { MobileWhatsAppCta } from './components/global/MobileWhatsAppCta';
 import { PawClickEffect } from './components/global/PawClickEffect';
@@ -63,16 +65,19 @@ function ConditionalOverlays() {
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <ScrollManager />
-      <Navbar />
-      <div className="relative flex min-h-screen flex-col overflow-x-clip">
-        <div className="flex-1">
-          <AnimatedRoutes />
+      <IntroProvider>
+        <ScrollManager />
+        <Navbar />
+        <CinematicIntro />
+        <div className="relative flex min-h-screen flex-col overflow-x-clip">
+          <div className="flex-1">
+            <AnimatedRoutes />
+          </div>
+          <Footer />
         </div>
-        <Footer />
-      </div>
-      <ConditionalOverlays />
-      <PawClickEffect />
+        <ConditionalOverlays />
+        <PawClickEffect />
+      </IntroProvider>
     </MotionConfig>
   );
 }
