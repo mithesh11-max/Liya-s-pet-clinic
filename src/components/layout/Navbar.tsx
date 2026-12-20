@@ -120,7 +120,7 @@ export function Navbar() {
         style={{ scaleX: progress }}
       />
 
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-7 sm:pt-4">
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-2 pt-3 min-[375px]:px-3 sm:px-7 sm:pt-4">
         <a
           href="#main-content"
           className="pointer-events-auto sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[80] focus:rounded-full focus:bg-midnight focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-pear"
@@ -134,7 +134,7 @@ export function Navbar() {
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.45, ease: easeSoft }}
           className={cn(
-            'pointer-events-auto relative mx-auto flex w-full max-w-7xl items-center justify-between gap-2 rounded-full px-2.5 py-2 transition-[max-width,background-color,border-color,box-shadow,padding] duration-500 ease-soft sm:gap-3 sm:px-5',
+            'pointer-events-auto relative mx-auto flex w-full max-w-7xl items-center justify-between gap-1.5 rounded-full px-2 py-1.5 transition-[max-width,background-color,border-color,box-shadow,padding] duration-500 ease-soft min-[360px]:gap-2 min-[360px]:px-2.5 min-[360px]:py-2 sm:gap-3 sm:px-5',
             scrolled
               ? 'max-w-6xl border border-midnight/10 bg-pear/92 shadow-[0_12px_36px_-18px_rgba(8,31,92,0.22)] backdrop-blur-md'
               : 'border border-transparent bg-transparent',
@@ -145,7 +145,7 @@ export function Navbar() {
             to="/"
             data-nav-brand
             className={cn(
-              'group flex min-w-0 shrink-0 items-center gap-2 rounded-full py-0.5 pr-1 sm:gap-2.5',
+              'group flex min-w-0 shrink-0 items-center gap-1.5 rounded-full py-0.5 min-[360px]:gap-2 sm:gap-2.5 sm:pr-1',
               lightTop ? 'text-pear' : 'text-midnight',
               introDone
                 ? 'transition-opacity duration-300 hover:opacity-80'
@@ -157,17 +157,19 @@ export function Navbar() {
             <span data-nav-logo className="block h-7 w-7 shrink-0 sm:h-8 sm:w-8">
               <LogoMark
                 decorative
-                className="h-full w-full rounded-[0.45rem] transition-transform duration-300 group-hover:scale-105"
+                className="h-full w-full rounded-[0.42rem] transition-transform duration-300 group-hover:scale-105 sm:rounded-[0.45rem]"
               />
             </span>
             <span
               data-nav-wordmark
-              className="truncate whitespace-nowrap font-editorial text-[0.9rem] font-semibold leading-[1.2] tracking-[-0.01em] sm:text-[1.02rem]"
+              className="flex flex-col items-start font-editorial text-[0.9rem] font-semibold leading-[1.05] tracking-[-0.01em] sm:flex-row sm:items-baseline sm:gap-[0.23em] sm:whitespace-nowrap sm:text-[1.02rem] sm:leading-[1.2]"
             >
-              <span data-nav-primary className="inline-block leading-[1.2]">Liya&rsquo;s</span>{' '}
+              <span data-nav-primary className="block whitespace-nowrap leading-[1.05] sm:leading-[1.2]">
+                Liya&rsquo;s
+              </span>{' '}
               <span
                 data-nav-subtitle
-                className="hidden font-body text-[0.68rem] font-bold leading-[1.2] tracking-[0.02em] opacity-75 min-[440px]:inline sm:text-[0.76rem] xl:text-[0.8rem]"
+                className="mt-[2px] block whitespace-nowrap font-body text-[0.58rem] font-bold leading-[1.15] tracking-[0.01em] opacity-80 sm:mt-0 sm:text-[0.76rem] sm:leading-[1.2] sm:tracking-[0.02em] sm:opacity-75 xl:text-[0.8rem]"
               >
                 Animal &amp; Bird Clinic
               </span>
@@ -307,7 +309,7 @@ export function Navbar() {
 
           <div
             className={cn(
-              'flex shrink-0 items-center gap-1.5 transition-opacity duration-700 sm:gap-2',
+              'flex shrink-0 items-center gap-1 transition-opacity duration-700 min-[360px]:gap-1.5 sm:gap-2',
               revealSiteContent ? 'opacity-100' : 'pointer-events-none opacity-0',
             )}
           >
@@ -315,13 +317,13 @@ export function Navbar() {
               to="/book-appointment?service=emergency"
               aria-label="Emergency Care"
               className={cn(
-                'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[0.7rem] font-extrabold tracking-[0.01em] transition-all duration-300 min-[375px]:text-[0.73rem] sm:px-3.5 sm:py-2 xl:px-4 xl:text-[0.78rem]',
+                'inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-1.5 text-[0.63rem] font-extrabold tracking-[0.01em] transition-all duration-300 min-[360px]:gap-1.5 min-[360px]:px-2.5 min-[360px]:text-[0.68rem] min-[390px]:text-[0.72rem] sm:px-3.5 sm:py-2 xl:px-4 xl:text-[0.78rem]',
                 lightTop
                   ? 'bg-dawn-200 text-midnight shadow-[0_3px_0_#8FB8F2] hover:bg-pear'
                   : 'border border-midnight/20 bg-dawn-200 text-midnight shadow-[0_3px_0_#8FB8F2] hover:border-midnight hover:bg-midnight hover:text-pear',
               )}
             >
-              <Icon name="AlertTriangle" size={13} strokeWidth={2.6} className="shrink-0" />
+              <Icon name="AlertTriangle" size={12} strokeWidth={2.6} className="shrink-0 sm:h-[13px] sm:w-[13px]" />
               <span>Emergency Care</span>
             </Link>
 
@@ -347,13 +349,13 @@ export function Navbar() {
               aria-controls="mobile-menu"
               onClick={() => setMobileOpen(true)}
               className={cn(
-                'inline-flex h-9 w-9 items-center justify-center rounded-full transition-colors duration-200 sm:h-10 sm:w-10 lg:hidden',
+                'inline-flex h-8 w-8 items-center justify-center rounded-full transition-colors duration-200 min-[360px]:h-9 min-[360px]:w-9 sm:h-10 sm:w-10 lg:hidden',
                 lightTop
                   ? 'border border-pear/25 bg-pear/10 text-pear'
                   : 'border border-midnight/15 bg-pear/70 text-midnight backdrop-blur-sm',
               )}
             >
-              <Icon name="Menu" size={19} strokeWidth={2.4} />
+              <Icon name="Menu" size={18} strokeWidth={2.4} className="sm:h-[19px] sm:w-[19px]" />
             </button>
           </div>
         </motion.nav>
@@ -393,8 +395,11 @@ export function Navbar() {
               <div className="flex items-center justify-between gap-3">
                 <Link to="/" onClick={() => setMobileOpen(false)} className="flex items-center gap-2.5 text-midnight">
                   <LogoMark decorative className="h-9 w-9 rounded-xl" />
-                  <span className="font-editorial text-lg font-bold tracking-[-0.01em]">
-                    Liya&rsquo;s <span className="font-body text-xs font-bold opacity-70">Animal &amp; Bird Clinic</span>
+                  <span className="flex flex-col items-start font-editorial text-[1.08rem] font-semibold leading-[1.05] tracking-[-0.01em]">
+                    <span>Liya&rsquo;s</span>{' '}
+                    <span className="mt-[2px] whitespace-nowrap font-body text-[0.68rem] font-bold leading-[1.15] tracking-[0.01em] opacity-80">
+                      Animal &amp; Bird Clinic
+                    </span>
                   </span>
                 </Link>
                 <button

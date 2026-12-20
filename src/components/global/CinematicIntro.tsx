@@ -42,8 +42,6 @@ export function CinematicIntro() {
   const brandRef = useRef<HTMLDivElement | null>(null);
   const logoWrapRef = useRef<HTMLDivElement | null>(null);
   const textWrapRef = useRef<HTMLDivElement | null>(null);
-  const primaryWordRef = useRef<HTMLSpanElement | null>(null);
-  const subtitleWordRef = useRef<HTMLSpanElement | null>(null);
   const skipHintRef = useRef<HTMLParagraphElement | null>(null);
 
   const gsapRef = useRef<typeof import('gsap').gsap | null>(null);
@@ -68,7 +66,6 @@ export function CinematicIntro() {
       backdropRef.current,
       auraRef.current,
       sheenRef.current,
-      subtitleWordRef.current,
       skipHintRef.current,
     ].filter(Boolean);
 
@@ -145,8 +142,6 @@ export function CinematicIntro() {
         const brand = brandRef.current;
         const logoWrap = logoWrapRef.current;
         const textWrap = textWrapRef.current;
-        const primaryWord = primaryWordRef.current;
-        const subtitleWord = subtitleWordRef.current;
         const skipHint = skipHintRef.current;
 
         if (!overlay || !backdrop || !brand || !logoWrap || !textWrap) {
@@ -178,9 +173,7 @@ export function CinematicIntro() {
           return;
         }
 
-        const compactMobile = window.innerWidth < 440;
-
-        // Initial centered intro composition
+        // Initial centered intro composition (strictly proportional 2x mobile / 2.5x desktop lockup)
         gsap.set(backdrop, { opacity: 1 });
         gsap.set(aura, { opacity: 0, scale: 0.86 });
         gsap.set(sheen, { xPercent: -135, opacity: 0 });
@@ -306,72 +299,30 @@ export function CinematicIntro() {
           setRevealSiteContent(true);
 
           const navLogo = document.querySelector<HTMLElement>('[data-nav-logo]');
-          const navPrimary = document.querySelector<HTMLElement>('[data-nav-primary]');
           if (!navLogo) return;
 
-          if (!compactMobile) {
-            const brandRect = brand.getBoundingClientRect();
-            const startLogoRect = logoWrap.getBoundingClientRect();
-            const targetLogoRect = navLogo.getBoundingClientRect();
+          const brandRect = brand.getBoundingClientRect();
+          const startLogoRect = logoWrap.getBoundingClientRect();
+          const targetLogoRect = navLogo.getBoundingClientRect();
 
-            const ox = startLogoRect.left - brandRect.left + startLogoRect.width / 2;
-            const oy = startLogoRect.top - brandRect.top + startLogoRect.height / 2;
+          const ox = startLogoRect.left - brandRect.left + startLogoRect.width / 2;
+          const oy = startLogoRect.top - brandRect.top + startLogoRect.height / 2;
 
-            const startCenterX = startLogoRect.left + startLogoRect.width / 2;
-            const startCenterY = startLogoRect.top + startLogoRect.height / 2;
-            const targetCenterX = targetLogoRect.left + targetLogoRect.width / 2;
-            const targetCenterY = targetLogoRect.top + targetLogoRect.height / 2;
+          const startCenterX = startLogoRect.left + startLogoRect.width / 2;
+          const startCenterY = startLogoRect.top + startLogoRect.height / 2;
+          const targetCenterX = targetLogoRect.left + targetLogoRect.width / 2;
+          const targetCenterY = targetLogoRect.top + targetLogoRect.height / 2;
 
-            const endScale = targetLogoRect.width / startLogoRect.width;
+          const endScale = targetLogoRect.width / startLogoRect.width;
 
-            gsap.set(brand, { transformOrigin: `${ox}px ${oy}px` });
-            gsap.to(brand, {
-              x: targetCenterX - startCenterX,
-              y: targetCenterY - startCenterY,
-              scale: endScale,
-              duration: 2.75,
-              ease: CINEMATIC_EASE,
-            });
-          } else {
-            const logoRect = logoWrap.getBoundingClientRect();
-            const navLogoRect = navLogo.getBoundingClientRect();
-            const primaryRect = primaryWord?.getBoundingClientRect();
-            const navPrimaryRect = navPrimary?.getBoundingClientRect();
-
-            const logoScale = navLogoRect.width / logoRect.width;
-            gsap.set(logoWrap, { transformOrigin: 'center center' });
-            gsap.to(logoWrap, {
-              x: navLogoRect.left + navLogoRect.width / 2 - (logoRect.left + logoRect.width / 2),
-              y: navLogoRect.top + navLogoRect.height / 2 - (logoRect.top + logoRect.height / 2),
-              scale: logoScale,
-              duration: 2.75,
-              ease: CINEMATIC_EASE,
-            });
-
-            if (subtitleWord) {
-              gsap.to(subtitleWord, {
-                opacity: 0,
-                width: 0,
-                marginLeft: 0,
-                duration: 0.8,
-                ease: CINEMATIC_EASE,
-              });
-            }
-
-            if (primaryWord && primaryRect && navPrimaryRect && navPrimaryRect.width > 0) {
-              const textScale = navPrimaryRect.height / primaryRect.height;
-              gsap.set(textWrap, { transformOrigin: 'top left' });
-              gsap.to(textWrap, {
-                x: navPrimaryRect.left - primaryRect.left,
-                y: navPrimaryRect.top - primaryRect.top,
-                scale: textScale,
-                duration: 2.75,
-                ease: CINEMATIC_EASE,
-              });
-            } else {
-              gsap.to(textWrap, { opacity: 0, duration: 0.9, ease: CINEMATIC_EASE });
-            }
-          }
+          gsap.set(brand, { transformOrigin: `${ox}px ${oy}px` });
+          gsap.to(brand, {
+            x: targetCenterX - startCenterX,
+            y: targetCenterY - startCenterY,
+            scale: endScale,
+            duration: 2.75,
+            ease: CINEMATIC_EASE,
+          });
         }, 5.0)
           .to(
             logoWrap,
@@ -459,7 +410,7 @@ export function CinematicIntro() {
       </div>
 
       {/* Unified brand lockup matching exact Navbar line-heights, gaps, and 2x/2.5x proportions */}
-      <div className="relative flex h-full w-full items-center justify-center px-4">
+      <div className="relative flex h-full w-full items-center justify-center px-2.5 min-[360px]:px-4">
         <div
           ref={auraRef}
           aria-hidden="true"
@@ -468,12 +419,12 @@ export function CinematicIntro() {
 
         <div
           ref={brandRef}
-          className="relative flex flex-col items-center justify-center gap-3 text-center will-change-transform min-[440px]:flex-row min-[440px]:gap-4 min-[440px]:text-left sm:gap-[25px]"
+          className="relative flex flex-row items-center justify-center gap-3 text-left will-change-transform min-[360px]:gap-4 sm:gap-[25px]"
         >
-          {/* Official clinic logo asset */}
+          {/* Official clinic logo asset (exact 2x on mobile, 2.5x on sm+) */}
           <div
             ref={logoWrapRef}
-            className="relative h-16 w-16 shrink-0 overflow-hidden rounded-[0.95rem] shadow-[0_18px_40px_-14px_rgba(8,31,92,0.28)] min-[440px]:h-14 min-[440px]:w-14 min-[440px]:rounded-[0.9rem] sm:h-20 sm:w-20 sm:rounded-[1.125rem]"
+            className="relative h-14 w-14 shrink-0 overflow-hidden rounded-[0.84rem] shadow-[0_18px_40px_-14px_rgba(8,31,92,0.28)] sm:h-20 sm:w-20 sm:rounded-[1.125rem]"
           >
             <img
               src="/images/liyas-animal-bird-clinic-logo.png"
@@ -491,17 +442,16 @@ export function CinematicIntro() {
             />
           </div>
 
-          {/* Exact navbar typography scaled 2x / 2.5x cleanly with identical leading-[1.2] */}
+          {/* Exact navbar typography scaled 2x on mobile (stacked beside logo) and 2.5x on desktop (inline) */}
           <div
             ref={textWrapRef}
-            className="flex flex-col items-center font-editorial text-[1.9rem] font-semibold leading-[1.2] tracking-[-0.01em] text-midnight min-[440px]:flex-row min-[440px]:items-baseline min-[440px]:whitespace-nowrap min-[440px]:text-[1.8rem] sm:text-[2.55rem]"
+            className="flex flex-col items-start font-editorial text-[1.8rem] font-semibold leading-[1.05] tracking-[-0.01em] text-midnight sm:flex-row sm:items-baseline sm:gap-[0.23em] sm:whitespace-nowrap sm:text-[2.55rem] sm:leading-[1.2]"
           >
-            <span ref={primaryWordRef} className="inline-block leading-[1.2]">
+            <span className="block whitespace-nowrap leading-[1.05] sm:leading-[1.2]">
               Liya&rsquo;s
-            </span>
+            </span>{' '}
             <span
-              ref={subtitleWordRef}
-              className="mt-1.5 inline-block overflow-hidden whitespace-nowrap font-body text-[0.95rem] font-bold leading-[1.2] tracking-[0.02em] opacity-75 min-[440px]:ml-[0.23em] min-[440px]:mt-0 min-[440px]:text-[1.36rem] sm:text-[1.9rem] xl:text-[2rem]"
+              className="mt-[4px] block whitespace-nowrap font-body text-[1.16rem] font-bold leading-[1.15] tracking-[0.01em] opacity-80 sm:mt-0 sm:text-[1.9rem] sm:leading-[1.2] sm:tracking-[0.02em] sm:opacity-75 xl:text-[2rem]"
             >
               Animal &amp; Bird Clinic
             </span>
