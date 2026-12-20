@@ -1008,6 +1008,114 @@ details > summary::-webkit-details-marker {
   animation: paw-click-stamp 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+/* Continuous #ff0000 lightning perimeter around CTA button */
+@keyframes mithesh-bolt-spin {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes mithesh-arc-chase-a {
+  0% {
+    stroke-dashoffset: 0;
+    opacity: 0.95;
+  }
+  22% {
+    opacity: 1;
+  }
+  26% {
+    opacity: 0.65;
+  }
+  30% {
+    opacity: 1;
+  }
+  68% {
+    opacity: 0.85;
+  }
+  72% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0.95;
+  }
+}
+
+@keyframes mithesh-arc-chase-b {
+  0% {
+    stroke-dashoffset: -30;
+    opacity: 0.85;
+  }
+  40% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 70;
+    opacity: 0.85;
+  }
+}
+
+.mithesh-lightning-frame {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.65rem;
+  box-shadow:
+    0 0 10px 1px rgba(255, 0, 0, 0.65),
+    0 0 18px 2px rgba(255, 0, 0, 0.35);
+}
+
+.mithesh-lightning-track {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  border-radius: 0.65rem;
+  padding: 3.5px;
+  background: rgba(255, 0, 0, 0.42);
+}
+
+.mithesh-lightning-spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 240%;
+  aspect-ratio: 1;
+  background: conic-gradient(
+    from 0deg,
+    #ff0000 0deg 55deg,
+    transparent 85deg 155deg,
+    #ff0000 185deg 245deg,
+    transparent 275deg 340deg,
+    #ff0000 360deg
+  );
+  animation: mithesh-bolt-spin 1.35s linear infinite;
+}
+
+.mithesh-lightning-svg {
+  pointer-events: none;
+  position: absolute;
+  inset: -6px;
+  width: calc(100% + 12px);
+  height: calc(100% + 12px);
+  overflow: visible;
+  filter: drop-shadow(0 0 4px #ff0000) drop-shadow(0 0 7px rgba(255, 0, 0, 0.8));
+}
+
+.mithesh-arc-a {
+  animation: mithesh-arc-chase-a 1.25s linear infinite;
+}
+
+.mithesh-arc-b {
+  animation: mithesh-arc-chase-b 1.7s linear infinite;
+}
+
 /* ------------------------------------------------------------------ */
 /*  Reduced motion                                                    */
 /* ------------------------------------------------------------------ */
@@ -1047,6 +1155,9 @@ details > summary::-webkit-details-marker {
   .loader-pup,
   .loader-bar,
   .pulse-ring,
+  .mithesh-lightning-spinner,
+  .mithesh-arc-a,
+  .mithesh-arc-b,
   .clay-svg,
   .clay-svg * {
     animation: none !important;
