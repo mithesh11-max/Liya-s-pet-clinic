@@ -99,10 +99,130 @@ function hashNoise(seed: number): number {
   return (n - Math.floor(n)) * 2 - 1;
 }
 
+interface BoltPoint {
+  x: number;
+  y: number;
+  nx: number;
+  ny: number;
+}
+
 /**
- * Draws a tapered, multi-stranded anime lightning arc wrapping around a wire perimeter.
- * Uses smooth S-bends + subtle frame-stepped kinks, a thin intertwined companion filament,
- * and detached trailing energy sparks matching the hand-drawn neon lightning feel.
+ * Renders an anime-style lightning arc (tapered main core, intertwined thin companion
+ * filament, optional fork whip, and dispersing sparks) along any spine point list.
+ */
+function strokeAnimeArc(
+  ctx: CanvasRenderingContext2D,
+  mainPts: BoltPoint[],
+  twinPts: { x: number; y: number }[],
+  sparkAnchors: PerimeterSample[],
+  tick: number,
+  streamSeed: number,
+  burstAlpha: number,
+  breakup: number,
+) {
+  ctx.save();
+  ctx.strokeStyle = LIGHTNING_COLOR;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  const coreScale = Math.max(0, 1 - breakup * 0.85);
+  const bodyAlpha = burstAlpha * coreScale;
+
+  // 1. Delicate companion twisting strand
+  if (bodyAlpha > 0.08) {
+    ctx.shadowColor = LIGHTNING_COLOR;
+    ctx.shadowBlur = 2.2;
+    ctx.globalAlpha = 0.82 * bodyAlpha;
+    for (let i = 1; i < twinPts.length; i++) {
+      const u = i / twinPts.length;
+      if (u < 0.05 || u > 0.96) continue;
+      if (breakup > 0.3 && (i + tick) % 3 === 0) continue;
+      const prev = twinPts[i - 1];
+      const curr = twinPts[i];
+      ctx.beginPath();
+      ctx.moveTo(prev.x, prev.y);
+      ctx.lineTo(curr.x, curr.y);
+      ctx.lineWidth = 0.65 + Math.sin(Math.PI * u) * 0.8;
+      ctx.stroke();
+    }
+  }
+
+  // 2. Main medium-thick tapered anime lightning bolt (#0099ff)
+  if (bodyAlpha > 0.08) {
+    ctx.globalAlpha = bodyAlpha;
+    ctx.shadowColor = LIGHTNING_COLOR;
+    ctx.shadowBlur = 2.8;
+    for (let i = 1; i < mainPts.length; i++) {
+      const u = i / mainPts.length;
+      if (breakup > 0.4 && (i + tick * 2) % 4 === 0) continue;
+      const prev = mainPts[i - 1];
+      const curr = mainPts[i];
+      const p0 = i >= 2 ? mainPts[i - 2] : prev;
+      const mx1 = (p0.x + prev.x) * 0.5;
+      const my1 = (p0.y + prev.y) * 0.5;
+      const mx2 = (prev.x + curr.x) * 0.5;
+      const my2 = (prev.y + curr.y) * 0.5;
+
+      ctx.beginPath();
+      ctx.moveTo(mx1, my1);
+      ctx.quadraticCurveTo(prev.x, prev.y, mx2, my2);
+      ctx.lineWidth = (0.7 + Math.pow(Math.sin(Math.PI * u), 0.62) * 1.9) * (0.45 + 0.55 * coreScale);
+      ctx.stroke();
+    }
+  }
+
+  // 3. Occasional crisp forked whip splitting off a bend on active surge frames
+  if (bodyAlpha > 0.25 && tick % 3 !== 2 && mainPts.length > 14) {
+    const forkIdx = 6 + ((tick * 5 + streamSeed * 7) % Math.max(1, mainPts.length - 12));
+    const origin = mainPts[forkIdx];
+    if (origin) {
+      const fDir = hashNoise(tick * 3.3 + streamSeed) >= 0 ? 1 : -1;
+      const midX = origin.x + origin.nx * 4.2 + origin.ny * (3.0 * fDir);
+      const midY = origin.y + origin.ny * 4.2 - origin.nx * (3.0 * fDir);
+      const tipX = midX + origin.nx * 3.6 + origin.ny * (4.0 * fDir);
+      const tipY = midY + origin.ny * 3.6 - origin.nx * (4.0 * fDir);
+
+      ctx.globalAlpha = 0.92 * bodyAlpha;
+      ctx.shadowBlur = 2.2;
+      ctx.lineWidth = 1.55;
+      ctx.beginPath();
+      ctx.moveTo(origin.x, origin.y);
+      ctx.lineTo(midX, midY);
+      ctx.stroke();
+
+      ctx.lineWidth = 0.85;
+      ctx.beginPath();
+      ctx.moveTo(midX, midY);
+      ctx.lineTo(tipX, tipY);
+      ctx.stroke();
+    }
+  }
+
+  // 4. Crisp trailing energy sparks snapping off the tail
+  for (let k = 0; k < sparkAnchors.length; k++) {
+    const anchor = sparkAnchors[k];
+    const age = ((tick + k * 2 + streamSeed * 5) % 6) / 6;
+    const outDist = 2.6 + (age + breakup * 0.6) * 5.8 + (k % 2) * 1.8;
+    const bend = hashNoise(tick * 5.7 + k * 13 + streamSeed) * 3.0;
+    const sx = anchor.x + anchor.nx * outDist + anchor.ny * bend;
+    const sy = anchor.y + anchor.ny * outDist - anchor.nx * bend;
+    const ex = sx + anchor.nx * (3.4 - age * 1.7) - anchor.ny * bend * 0.65;
+    const ey = sy + anchor.ny * (3.4 - age * 1.7) + anchor.nx * bend * 0.65;
+
+    ctx.globalAlpha = burstAlpha * Math.max(0.15, 0.95 - age * 0.78);
+    ctx.shadowBlur = 2.2;
+    ctx.lineWidth = Math.max(0.9, 1.85 - age * 0.9);
+    ctx.beginPath();
+    ctx.moveTo(sx, sy);
+    ctx.lineTo(ex, ey);
+    ctx.stroke();
+  }
+
+  ctx.restore();
+}
+
+/**
+ * Generates an arc wrapping around the perimeter wire AND dipping cleanly across the words.
  */
 function drawAnimeBolt(
   ctx: CanvasRenderingContext2D,
@@ -120,24 +240,24 @@ function drawAnimeBolt(
 ) {
   const steps = 28;
   const phase = tick * 1.85 + streamSeed * 19.3;
-  const mainPts: { x: number; y: number; nx: number; ny: number }[] = [];
+  const mainPts: BoltPoint[] = [];
   const twinPts: { x: number; y: number }[] = [];
+  const minInward = -bh * 0.72;
 
   for (let i = 0; i <= steps; i++) {
     const u = i / steps;
     const s = headPos - (1 - u) * arcLen;
     const base = sampleRoundedRect(s, bx, by, bw, bh, br);
 
-    // Taper envelope so head and tail sharpen cleanly around the wire perimeter
     const env = Math.pow(Math.sin(Math.PI * u), 0.72);
     const kink = hashNoise(i * 3.7 + tick * 8.1 + streamSeed * 41);
     const prevKink = hashNoise((i - 1) * 3.7 + tick * 8.1 + streamSeed * 41);
     const kinkSmooth = kink * 0.72 + prevKink * 0.28;
 
-    // Sweeping anime S-curve + crisp angular whip outside the button perimeter
+    // Oscillates both outside the perimeter AND inward across the box face / words
     const sWave =
-      Math.sin(u * Math.PI * 3.1 + phase) * 3.4 + Math.sin(u * Math.PI * 6.2 - phase * 0.8) * 1.7;
-    const mainOffset = Math.max(0.8, 1.4 + env * (4.1 + sWave + kinkSmooth * 2.8));
+      Math.sin(u * Math.PI * 2.8 + phase) * 8.2 + Math.sin(u * Math.PI * 5.8 - phase * 0.8) * 2.6;
+    const mainOffset = Math.max(minInward, Math.min(11.5, 0.8 + env * (1.2 + sWave + kinkSmooth * 3.0)));
 
     mainPts.push({
       x: base.x + base.nx * mainOffset,
@@ -146,119 +266,79 @@ function drawAnimeBolt(
       ny: base.ny,
     });
 
-    // Intertwined thin companion filament twisting around the primary bolt
-    const twinWave = -Math.sin(u * Math.PI * 4.0 + phase * 1.15) * 3.2 - kinkSmooth * 2.0;
-    const twinOffset = Math.max(0.5, 1.2 + env * (3.6 + twinWave));
+    const twinWave = -Math.sin(u * Math.PI * 3.6 + phase * 1.15) * 6.5 - kinkSmooth * 2.2;
+    const twinOffset = Math.max(minInward, Math.min(11.5, 0.5 + env * (1.0 + twinWave)));
     twinPts.push({
       x: base.x + base.nx * twinOffset,
       y: base.y + base.ny * twinOffset,
     });
   }
 
-  // Sharp cel-shaded #0099ff electric arcs with tight corona (zero muddy bleed onto #F2F0DE)
-  ctx.save();
-  ctx.strokeStyle = LIGHTNING_COLOR;
-  ctx.lineCap = 'round';
-  ctx.lineJoin = 'round';
-
-  // As a burst ends (breakup > 0), the solid core thins and fragments into detached sparks
-  const coreScale = Math.max(0, 1 - breakup * 0.85);
-  const bodyAlpha = burstAlpha * coreScale;
-
-  // 1. Delicate companion twisting strand
-  if (bodyAlpha > 0.08) {
-    ctx.shadowColor = LIGHTNING_COLOR;
-    ctx.shadowBlur = 2.5;
-    ctx.globalAlpha = 0.82 * bodyAlpha;
-    for (let i = 1; i < twinPts.length; i++) {
-      const u = i / twinPts.length;
-      if (u < 0.05 || u > 0.96) continue;
-      if (breakup > 0.3 && (i + tick) % 3 === 0) continue;
-      const prev = twinPts[i - 1];
-      const curr = twinPts[i];
-      ctx.beginPath();
-      ctx.moveTo(prev.x, prev.y);
-      ctx.lineTo(curr.x, curr.y);
-      ctx.lineWidth = 0.65 + Math.sin(Math.PI * u) * 0.85;
-      ctx.stroke();
-    }
-  }
-
-  // 2. Main medium-thick tapered anime lightning bolt (#0099ff)
-  if (bodyAlpha > 0.08) {
-    ctx.globalAlpha = bodyAlpha;
-    ctx.shadowColor = LIGHTNING_COLOR;
-    ctx.shadowBlur = 3.2;
-    for (let i = 1; i < mainPts.length; i++) {
-      const u = i / mainPts.length;
-      if (breakup > 0.4 && (i + tick * 2) % 4 === 0) continue;
-      const prev = mainPts[i - 1];
-      const curr = mainPts[i];
-      const p0 = i >= 2 ? mainPts[i - 2] : prev;
-      const mx1 = (p0.x + prev.x) * 0.5;
-      const my1 = (p0.y + prev.y) * 0.5;
-      const mx2 = (prev.x + curr.x) * 0.5;
-      const my2 = (prev.y + curr.y) * 0.5;
-
-      ctx.beginPath();
-      ctx.moveTo(mx1, my1);
-      ctx.quadraticCurveTo(prev.x, prev.y, mx2, my2);
-      // Medium-bold core (up to ~2.75px) tapering to crisp needle tips (~0.75px)
-      ctx.lineWidth = (0.75 + Math.pow(Math.sin(Math.PI * u), 0.62) * 2.0) * (0.45 + 0.55 * coreScale);
-      ctx.stroke();
-    }
-  }
-
-  // 3. Occasional crisp forked whip splitting off a bend on active surge frames
-  if (bodyAlpha > 0.25 && tick % 3 !== 2) {
-    const forkIdx = 8 + ((tick * 5 + streamSeed * 7) % 10);
-    const origin = mainPts[forkIdx];
-    if (origin) {
-      const fDir = hashNoise(tick * 3.3 + streamSeed) >= 0 ? 1 : -1;
-      const midX = origin.x + origin.nx * 4.5 + origin.ny * (3.2 * fDir);
-      const midY = origin.y + origin.ny * 4.5 - origin.nx * (3.2 * fDir);
-      const tipX = midX + origin.nx * 3.8 + origin.ny * (4.4 * fDir);
-      const tipY = midY + origin.ny * 3.8 - origin.nx * (4.4 * fDir);
-
-      ctx.globalAlpha = 0.92 * bodyAlpha;
-      ctx.shadowBlur = 2.5;
-      ctx.lineWidth = 1.65;
-      ctx.beginPath();
-      ctx.moveTo(origin.x, origin.y);
-      ctx.lineTo(midX, midY);
-      ctx.stroke();
-
-      ctx.lineWidth = 0.9;
-      ctx.beginPath();
-      ctx.moveTo(midX, midY);
-      ctx.lineTo(tipX, tipY);
-      ctx.stroke();
-    }
-  }
-
-  // 4. Crisp trailing energy sparks snapping off the tail (and dispersing during breakup)
   const sparkCount = breakup > 0.15 ? 4 : 3;
+  const sparkAnchors: PerimeterSample[] = [];
   for (let k = 0; k < sparkCount; k++) {
     const age = ((tick + k * 2 + streamSeed * 5) % 6) / 6;
     const spPos = headPos - arcLen * (0.35 + 0.65 * (1 - breakup)) - 0.015 - k * 0.032 - age * 0.028;
-    const anchor = sampleRoundedRect(spPos, bx, by, bw, bh, br);
-    const outDist = 3.0 + (age + breakup * 0.6) * 6.5 + (k % 2) * 2.0;
-    const bend = hashNoise(tick * 5.7 + k * 13 + streamSeed) * 3.2;
-    const sx = anchor.x + anchor.nx * outDist + anchor.ny * bend;
-    const sy = anchor.y + anchor.ny * outDist - anchor.nx * bend;
-    const ex = sx + anchor.nx * (3.6 - age * 1.8) - anchor.ny * bend * 0.65;
-    const ey = sy + anchor.ny * (3.6 - age * 1.8) + anchor.nx * bend * 0.65;
-
-    ctx.globalAlpha = burstAlpha * Math.max(0.15, 0.95 - age * 0.78);
-    ctx.shadowBlur = 2.5;
-    ctx.lineWidth = Math.max(0.95, 1.9 - age * 0.95);
-    ctx.beginPath();
-    ctx.moveTo(sx, sy);
-    ctx.lineTo(ex, ey);
-    ctx.stroke();
+    sparkAnchors.push(sampleRoundedRect(spPos, bx, by, bw, bh, br));
   }
 
-  ctx.restore();
+  strokeAnimeArc(ctx, mainPts, twinPts, sparkAnchors, tick, streamSeed, burstAlpha, breakup);
+}
+
+/**
+ * Generates an electric surge zipping horizontally/diagonally directly across the words.
+ */
+function drawCrossTextBolt(
+  ctx: CanvasRenderingContext2D,
+  bx: number,
+  by: number,
+  bw: number,
+  bh: number,
+  uSpanStart: number,
+  uSpanEnd: number,
+  direction: 1 | -1,
+  tick: number,
+  streamSeed: number,
+  burstAlpha: number,
+  breakup: number,
+) {
+  const steps = 22;
+  const phase = tick * 1.9 + streamSeed * 13.7;
+  const mainPts: BoltPoint[] = [];
+  const twinPts: { x: number; y: number }[] = [];
+
+  for (let i = 0; i <= steps; i++) {
+    const localU = i / steps;
+    const rawX = uSpanStart + (uSpanEnd - uSpanStart) * localU;
+    const xFrac = direction === 1 ? rawX : 1 - rawX;
+    const baseX = bx - 3 + xFrac * (bw + 6);
+
+    const env = Math.pow(Math.sin(Math.PI * localU), 0.7);
+    const kink = hashNoise(i * 4.1 + tick * 7.9 + streamSeed * 31);
+    const yTilt = (xFrac - 0.5) * bh * 0.42 * (streamSeed % 2 === 0 ? 1 : -1);
+    const sWave = Math.sin(localU * Math.PI * 3.0 + phase) * (bh * 0.28);
+    const y = by + bh * 0.5 + env * (yTilt + sWave + kink * 3.6);
+
+    mainPts.push({ x: baseX, y, nx: 0, ny: y >= by + bh * 0.5 ? 1 : -1 });
+
+    const twinWave = -Math.sin(localU * Math.PI * 3.8 + phase * 1.2) * (bh * 0.24) - kink * 2.4;
+    twinPts.push({
+      x: baseX,
+      y: by + bh * 0.5 + env * (yTilt + twinWave),
+    });
+  }
+
+  const tailX = mainPts[0]?.x ?? bx;
+  const tailY = mainPts[0]?.y ?? by + bh * 0.5;
+  const sparkAnchors: PerimeterSample[] =
+    breakup > 0.1
+      ? [
+          { x: tailX, y: tailY, nx: -direction, ny: -0.6 },
+          { x: tailX + bw * 0.15 * direction, y: tailY, nx: 0, ny: 0.9 },
+        ]
+      : [];
+
+  strokeAnimeArc(ctx, mainPts, twinPts, sparkAnchors, tick, streamSeed, burstAlpha, breakup);
 }
 
 interface SurgeSpec {
@@ -270,15 +350,28 @@ interface SurgeSpec {
   seed: number;
 }
 
+interface CrossSurgeSpec {
+  start: number;
+  duration: number;
+  direction: 1 | -1;
+  tailLen: number;
+  tickOffset: number;
+  seedBase: number;
+}
+
 const LIGHTNING_COLOR = '#0099ff';
 const CYCLE_SECONDS = 3.0;
 const SURGES: SurgeSpec[] = [
-  // Burst 1 (0.20s -> 0.72s): quick strike along upper-left into top edge, then calm gap
+  // Burst 1 (0.20s -> 0.72s): quick strike coiling over top-left wire and dipping over letters
   { start: 0.2, duration: 0.52, anchorStart: 0.06, travel: 0.28, maxLen: 0.26, seed: 1 },
-  // Burst 2 (1.35s -> 1.92s): twin surge hitting bottom-right & trailing across bottom wire
+  // Burst 2 (1.35s -> 1.92s): twin surge hitting bottom-right & coiling across words
   { start: 1.35, duration: 0.57, anchorStart: 0.54, travel: 0.31, maxLen: 0.28, seed: 2 },
   // Counter-spark overlapping tail of Burst 2 (1.50s -> 1.94s)
   { start: 1.5, duration: 0.44, anchorStart: 0.26, travel: 0.19, maxLen: 0.17, seed: 3 },
+];
+const CROSS_SURGES: CrossSurgeSpec[] = [
+  { start: 0.32, duration: 0.42, direction: 1, tailLen: 0.55, tickOffset: 7, seedBase: 11 },
+  { start: 1.46, duration: 0.44, direction: -1, tailLen: 0.52, tickOffset: 11, seedBase: 17 },
 ];
 
 /**
@@ -362,6 +455,30 @@ export function AnimeLightningButton({ href, children, className }: AnimeLightni
           tick + surge.seed * 3,
           surge.seed + cycleIndex * 5,
           rampIn * fadeOut,
+          breakup,
+        );
+      }
+
+      // Cross-face surges zipping directly across the words during active bursts
+      for (const cross of CROSS_SURGES) {
+        if (t < cross.start || t > cross.start + cross.duration) continue;
+        const u = (t - cross.start) / cross.duration;
+        const spanEnd = Math.min(1, 0.2 + u * 0.95);
+        const spanStart = Math.max(0, spanEnd - cross.tailLen);
+        const fadeOut = u > 0.65 ? Math.max(0, (1 - u) / 0.35) : 1;
+        const breakup = u > 0.6 ? (u - 0.6) / 0.4 : 0;
+        drawCrossTextBolt(
+          ctx,
+          pad,
+          pad,
+          width,
+          height,
+          spanStart,
+          spanEnd,
+          cross.direction,
+          tick + cross.tickOffset,
+          cross.seedBase + cycleIndex * 3,
+          Math.min(1, u / 0.15) * fadeOut,
           breakup,
         );
       }
